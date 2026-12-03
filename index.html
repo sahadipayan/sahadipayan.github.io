@@ -1,506 +1,447 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dipayan Saha — LLM‑Driven SoC Security</title>
-  <meta name="description" content="Portfolio of Dipayan Saha — Researcher in AI & Hardware Security, specializing in LLM‑driven, agentic workflows for SoC security verification." />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#0b0c10; --panel:#12141a; --ink:#e8eef5; --muted:#a8b3c7; --brand:#7c9cff; --accent:#86efac; --chip:#1e2430; --line:#222837; --radius:16px; --gap:16px; --max:1100px;}
-    *{box-sizing:border-box}
-    html,body{margin:0;padding:0;font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
-    a{color:var(--brand);text-decoration:none}
-    a:hover{text-decoration:underline}
-    .container{max-width:var(--max);margin:0 auto;padding:24px}
-    header{position:sticky;top:0;backdrop-filter:saturate(140%) blur(10px);background:linear-gradient(180deg,rgba(11,12,16,.9),rgba(11,12,16,.5) 60%,rgba(11,12,16,0));z-index:50;border-bottom:1px solid var(--line)}
-    .nav{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 0}
-    .nav .left{display:flex;align-items:center;gap:12px}
-    .logo{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7c9cff,#86efac);display:grid;place-items:center;color:#0b0c10;font-weight:800;letter-spacing:.3px}
-    .title{font-weight:800;font-size:18px}
-    .links{display:flex;flex-wrap:wrap;gap:10px}
-    .chip{background:var(--chip);border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--ink);font-size:14px}
-    .navlink.active{background:var(--brand);color:#0b0c10;border-color:transparent}
-    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
-    section{padding:48px 0;border-bottom:1px solid var(--line)}
-    .page{display:none}
-    .page.active{display:block}
-    h1{font-size:44px;line-height:1.05;margin:12px 0 8px}
-    h2{font-size:28px;margin:0 0 16px}
-    h3{font-size:20px;margin:8px 0}
-    p{color:var(--muted);line-height:1.7}
-    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
-    .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
-    .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
-    .kpi{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-    .kpi .num{font-weight:800;font-size:22px}
-    .tagline{color:var(--muted);font-weight:500}
-    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#0b0c10;padding:10px 14px;border-radius:12px;border:0;font-weight:700}
-    .btn.secondary{background:transparent;color:var(--ink);border:1px solid var(--line)}
-    .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
-    .card .eyebrow{font-size:12px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
-    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--gap)}
-    .timeline{position:relative}
-    .item{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:16px 0;border-bottom:1px dashed var(--line)}
-    .item:last-child{border-bottom:0}
-    .pill{display:inline-block;padding:3px 8px;border:1px solid var(--line);border-radius:8px;background:var(--chip);color:var(--muted);font-size:12px}
-    details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
-    summary{cursor:pointer;font-weight:700}
-    ul{padding-left:18px}
-    .cols{columns:2;column-gap:24px}
-    @media(max-width:1000px){.hero{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}.item{grid-template-columns:1fr}.cols{columns:1}}
-    /* tables */
-    .table{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-    .table th,.table td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
-    .table thead th{background:#0f1117;color:#c9d4e5;font-weight:700;letter-spacing:.02em}
-    .table tr:last-child td{border-bottom:0}
-    .badge{display:inline-block;padding:2px 8px;border-radius:999px;border:1px solid var(--line);background:var(--chip);font-size:12px;color:var(--muted)}.cards{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:repeat(2,1fr)}.item{grid-template-columns:1fr}.cols{columns:1}}
-    /* News ticker */
-    .ticker{background:var(--chip);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0 16px}
-    .ticker-header{font-weight:800;margin-bottom:8px}
-    .ticker-viewport{height:220px;overflow:hidden;position:relative;border-radius:10px}
-    .ticker-list{list-style:none;margin:0;padding:0}
-    .ticker-list li{padding:10px 6px;border-bottom:1px dashed var(--line);color:var(--ink)}
-    .ticker-list li:last-child{border-bottom:0}
-    .ticker-track{display:block}
-    .ticker-animate{animation:ticker var(--ticker-duration,30s) linear infinite}
-    .ticker-viewport:hover .ticker-animate{animation-play-state:paused}
-    @keyframes ticker{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
-  </style>
+<meta charset="utf-8"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self' https://hcaptcha.com https://*.hcaptcha.com; script-src-attr 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://hcaptcha.com https://*.hcaptcha.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://cdn.prod.website-files.com https://eee.buet.ac.bd https://i.vimeocdn.com https://mma.prnewswire.com https://upload.wikimedia.org https://hcaptcha.com https://*.hcaptcha.com; connect-src 'self' https://api.web3forms.com https://hcaptcha.com https://*.hcaptcha.com; frame-src https://hcaptcha.com https://*.hcaptcha.com https://www.youtube-nocookie.com; form-action https://api.web3forms.com; media-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f9f7f2" name="theme-color"/>
+<title>Dipayan Saha — AI &amp; Hardware Security</title>
+<meta content="Dipayan Saha&#x27;s research in agentic AI and hardware security: publications, projects, experience, and work on system-on-chip security verification." name="description"/>
+<link rel="canonical" href="https://sahadipayan.github.io/">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Dipayan Saha">
+<meta property="og:title" content="Dipayan Saha | AI &amp; Hardware Security">
+<meta property="og:description" content="Dipayan Saha&#x27;s research in agentic AI and hardware security: publications, projects, experience, and work on system-on-chip security verification.">
+<meta property="og:url" content="https://sahadipayan.github.io/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://sahadipayan.github.io/assets/social/portfolio-card.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Dipayan Saha. AI and Hardware Security. Agentic language models for system-on-chip security verification.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dipayan Saha | AI &amp; Hardware Security">
+<meta name="twitter:description" content="Dipayan Saha&#x27;s research in agentic AI and hardware security: publications, projects, experience, and work on system-on-chip security verification.">
+<meta name="twitter:image" content="https://sahadipayan.github.io/assets/social/portfolio-card.png">
+<meta name="twitter:image:alt" content="Dipayan Saha. AI and Hardware Security. Agentic language models for system-on-chip security verification.">
+<link rel="stylesheet" href="styles.css">
+<script src="content.js" defer></script>
+<script src="script.js" defer></script>
 </head>
-<body>
-  <header>
-    <div class="container nav">
-      <div class="left">
-        <div class="logo">DS</div>
-        <div>
-          <div class="title">Dipayan Saha</div>
-          <div class="tagline">LLM‑Driven Hardware Security • SoC Verification</div>
-        </div>
-      </div>
-      <nav class="links">
-        <a class="chip navlink" href="#/">Home</a>
-        <a class="chip navlink" href="#/projects">Projects</a>
-        <a class="chip navlink" href="#/publications">Publications</a>
-        <a class="chip navlink" href="#/experience">Experience</a>
-        <a class="chip navlink" href="#/skills">Skills</a>
-        <a class="chip navlink" href="#/talks">Talks & Media</a>
-        <a class="chip navlink" href="#/achievements">Achievements</a>
-        <a class="chip navlink" href="#/reviews">Reviews</a>
-        <a class="chip navlink" href="#/contact">Contact</a>
-      </nav>
+<body class="site-theme">
+<svg class="logo-filter-definitions" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="logo-remove-white" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <!-- Create an alpha mask: near-white becomes transparent, artwork stays opaque. -->
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -1 -1 -1 0 3" result="white-distance"/>
+      <feComponentTransfer in="white-distance" result="artwork-alpha">
+        <feFuncA type="linear" slope="20" intercept="-2"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="artwork-alpha" operator="in"/>
+    </filter>
+    <!-- Caspia's monochrome JPEG needs a wider cutoff for its pale gray matte. -->
+    <filter id="caspia-remove-matte" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -0.2126 -0.7152 -0.0722 0 1" result="ink-distance"/>
+      <feComponentTransfer in="ink-distance" result="caspia-alpha">
+        <feFuncA type="linear" slope="1.25" intercept="-0.25"/>
+      </feComponentTransfer>
+      <feComposite in="SourceGraphic" in2="caspia-alpha" operator="in"/>
+    </filter>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main-content">Skip to content</a>
+<div class="site-shell">
+<aside aria-label="Profile and navigation" class="sidebar">
+<div aria-hidden="true" class="sidebar-monogram">DS<span></span></div>
+<a class="identity-name" href="#/"><span class="identity-first">Dipayan</span> <span class="identity-last">Saha</span><span class="mobile-bar">AI &amp; Hardware Security</span></a>
+<p class="identity-role">Senior R&amp;D Engineer<br/><a href="https://caspiatechnologies.com/" target="_blank" rel="noopener noreferrer">Caspia Technologies</a></p>
+<button aria-controls="primary-navigation" aria-expanded="false" class="menu-toggle" type="button">Menu</button>
+<nav aria-label="Main navigation" class="primary-nav" id="primary-navigation">
+<a class="navlink" href="#/">Home</a>
+<a class="navlink" href="#/education">Education</a>
+<a class="navlink" href="#/experience">Experience</a>
+<a class="navlink" href="#/projects">Research</a>
+<a class="navlink" href="#/publications">Publications</a>
+<a class="navlink" href="#/talks">Talks &amp; Presentations</a>
+<a class="navlink" href="#/services">Services</a>
+<a class="navlink" href="#/awards">Media &amp; Awards</a>
+<a class="navlink" hidden="" href="#/gallery" id="gallery-navigation">Gallery</a>
+<a class="navlink" href="#/contact">Contact</a>
+</nav>
+<div class="sidebar-bottom">
+<a class="sidebar-contact" href="mailto:dipayansahabd@gmail.com">Get in touch <span aria-hidden="true">↗</span></a>
+<div class="profile-links">
+<a href="https://scholar.google.com/citations?user=SGJ0kqgAAAAJ&amp;hl=en" rel="noreferrer" target="_blank">Scholar ↗</a>
+<a href="https://github.com/sahadipayan" rel="noreferrer" target="_blank">GitHub ↗</a>
+<a href="https://www.linkedin.com/in/dipayan-saha-311708127" rel="noreferrer" target="_blank">LinkedIn ↗</a>
+</div>
+<p class="sidebar-note"><a href="mailto:dipayansahabd@gmail.com">dipayansahabd@gmail.com</a></p>
+</div>
+</aside>
+<main id="main-content" tabindex="-1">
+<section class="page active" data-route="/" data-description="Dipayan Saha&#x27;s research in agentic AI and hardware security: publications, projects, experience, and work on system-on-chip security verification." id="home">
+<div class="hero-intro profile-introduction landing-hero">
+  <div class="profile-copy">
+
+    <h1 class="sr-only">Dipayan Saha</h1>
+    <p class="lead hero-statement"><span class="statement-line">I develop <strong class="hand-underline">AI solutions<svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M4 16 C104 8 236 7 392 13 M24 20 C154 14 286 13 374 16"/></svg></strong></span> <span class="statement-line statement-edited">for <span class="insert-point"><span class="statement-insert">automated, faster and efficient </span><svg viewBox="0 0 20 24" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="1" d="M2 3 C5 9 8 16 10 22 C12 15 15 8 18 2"/></svg></span><span class="hand-circle">chip verification<svg viewBox="0 0 520 116" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M504 60 C502 19 397 5 255 8 C100 5 14 23 13 59 C10 101 128 111 278 108 C423 108 509 92 504 60 M110 105 C177 114 266 115 330 108"/></svg></span>.</span></p>
+    <p class="sr-only">AI for secure hardware, and secure hardware for AI.</p>
+    <div class="hero-loop" aria-hidden="true">
+      <p class="loop-phrase">AI for <span class="hand-strike">hardware<svg viewBox="0 0 100 10" preserveAspectRatio="none" focusable="false"><path pathLength="1" d="M2 6 C28 3 62 7 98 4"/></svg><span class="hand-insert">secure hardware</span></span></p>
+      <svg class="loop-arrows" viewBox="0 0 120 76" focusable="false"><path class="loop-arc" pathLength="1" d="M8 32 C22 4 96 2 112 30"/><path class="loop-head" pathLength="1" d="M101 25 L112 31 L114 18"/><path class="loop-arc loop-return" pathLength="1" d="M112 46 C98 74 24 74 8 48"/><path class="loop-head loop-return" pathLength="1" d="M19 52 L8 47 L6 60"/></svg>
+      <p class="loop-phrase"><span class="hand-strike">Hardware<svg viewBox="0 0 100 10" preserveAspectRatio="none" focusable="false"><path pathLength="1" d="M2 5 C34 7 66 3 98 6"/></svg><span class="hand-insert">Secure hardware</span></span> for AI</p>
     </div>
-  </header>
-
-  <main class="container">
-    <!-- Hero / About -->
-    <section id="home" class="page active" data-route="/">
-      <div class="hero">
-        <div>
-          <h1>Researcher at the intersection of <span style="background:linear-gradient(90deg,#7c9cff,#86efac);-webkit-background-clip:text;background-clip:text;color:transparent">AI & Hardware Security</span></h1>
-          <p><b>Career summary:</b> I build practical, industry‑ready <b>agentic LLM systems</b> that automate end‑to‑end <b>SoC security verification</b> — from security asset identification to threat modeling and test plan/testbench generation. My focus is shipping robust tools (SV‑LLM, VeriChat, SoCureLLM, ThreatLens) that advance <b>trustworthy microelectronics</b> at scale.</p>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 8px">
-            <a class="btn" href="mailto:dsaha@ufl.edu">Contact me</a>
-            <a class="btn secondary" href="https://github.com/sahadipayan" target="_blank" rel="noreferrer">GitHub</a>
-            <a class="btn secondary" href="http://www.linkedin.com/in/dipayan-saha-311708127" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a class="btn secondary" href="https://scholar.google.com/citations?user=SGJ0kqgAAAAJ&hl=en" target="_blank" rel="noreferrer">Google Scholar</a>
-          </div>
-          <div class="kpis">
-            <div class="kpi"><div class="num">19</div><div class="lab">Publications</div></div>
-            <div class="kpi"><div class="num">291</div><div class="lab">Citations (Oct ’25)</div></div>
-            <div class="kpi"><div class="num">4</div><div class="lab">Flagship Projects</div></div>
-            <div class="kpi"><div class="num">3×</div><div class="lab">NSF Travel Grants</div></div>
-          </div>
-        </div>
-        <div class="panel">
-          <img src="portrait.jpg" alt="Dipayan Saha" style="width:100%;border-radius:14px;aspect-ratio:1/1;object-fit:cover;margin-bottom:12px"/>
-          <div class="ticker">
-            <div class="ticker-header">Updates</div>
-            <div class="ticker-viewport">
-              <div id="tickerTrack" class="ticker-track ticker-animate"></div>
-            </div>
-          </div>
-          <h3 style="margin-top:0">Education</h3>
-          <div class="item" style="border:0;padding:8px 0">
-            <div><span class="pill">Ph.D., ECE</span></div>
-            <div>University of Florida — <b>3.90/4.00</b><br/>Thesis: <i>Large Language Model‑Driven Security Verification of System‑on‑Chips</i><br/>Supervisor: Prof. Farimah Farahmandi<br/>Final Exam: <b>September 18, 2025</b></div>
-          </div>
-          <div class="item" style="border:0;padding:8px 0">
-            <div><span class="pill">M.Sc., ECE</span></div>
-            <div>University of Florida — <b>3.89/4.00</b> (May 2024)</div>
-          </div>
-          <div class="item" style="border:0;padding:8px 0">
-            <div><span class="pill">B.Sc., EEE</span></div>
-            <div>BUET, Dhaka — <b>3.66/4.00</b> (Dec 2018)</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Projects / Research -->
-    <section id="projects" class="page" data-route="/projects">
-      <h2>Research & Flagship Projects</h2>
-      <div class="cards">
-        <div class="card">
-          <div class="eyebrow">Agentic LLM • 2025</div>
-          <h3>SV‑LLM</h3>
-          <p>Multi‑agent assistant for SoC security: Q&A, asset identification, threat modeling, test plan &
+  </div>
+    <div class="hero-links">
+      <a class="btn" href="#/projects">Explore research <span aria-hidden="true">&#8599;</span></a>
+      <a class="btn secondary" href="#/contact">Get in touch <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  <section class="hero-slideshow" id="hero-slideshow" role="region" aria-roledescription="carousel" aria-label="Portfolio photographs">
+    <figure class="slideshow-fallback"><img src="assets/conference_photos/dac_2025_enhanced.jpg" alt="Dipayan Saha speaking at a podium at the Design Automation Conference 2025, beside a projected slide titled &quot;Our Proposed SV-LLM and DeepChip&quot;" width="1672" height="941"><figcaption>DAC 2025 &middot; Presenting SV-LLM and DeepChip</figcaption></figure>
+  </section>
+</div>
+<section class="home-about" id="home-about" aria-labelledby="home-about-heading">
+<div class="about-layout">
+  <div class="about-copy">
+    <!-- Placeholder introduction: replace these first-person paragraphs with your own story. -->
+    <h2 id="home-about-heading">Hi, I’m <em>Dipayan.</em></h2>
+    <div class="about-introduction" data-placeholder="true">
+      <p>I’m an engineer and researcher who enjoys figuring out how things work—and how to make them more secure. These days, that curiosity brings me to the intersection of artificial intelligence and hardware security.</p>
+      <p>I like turning a complicated question into something I can build, test, and explain. My work moves between research and practical engineering, and I enjoy the conversations and collaborations that help an idea grow.</p>
+      <p>This is a little space for the person behind the papers and projects. I’ll share more of my story here soon—the experiences that shaped me, what keeps me curious, and the things I enjoy beyond work.</p>
+    </div>
+    <a class="about-contact" href="#/contact">Let’s connect <span aria-hidden="true">↗</span></a>
+  </div>
+  <figure class="about-portrait">
+    <img src="assets/slideshow/my_photo.jpeg" alt="Dipayan Saha outdoors with mountains and blue sky in the background" width="1368" height="1824" decoding="async">
+  </figure>
+</div>
+</section>
+<div class="landing-news">
+<section aria-labelledby="news-heading" class="news-panel" data-expanded="false" data-paused="false">
+<div class="section-heading"><h2 id="news-heading"><span aria-hidden="true" class="news-dot"></span>News</h2><button aria-pressed="false" class="news-toggle" hidden="" type="button">Pause news</button></div>
+<p class="news-period">2025–2026</p>
+<div aria-label="Portfolio news" class="news-viewport" id="news-viewport" role="region" tabindex="0">
+<ul class="news-list">
+<li><time datetime="2026-11">November 2026</time><p>🎉 SecID accepted at DATE 2027!<span class="news-links"><a href="#/publications/secid">SecID &rarr;</a></span></p></li>
+<li><time datetime="2026-03">March 2026</time><p>📜 Patent application published: AI that fixes chip verification code<span class="news-links"><a href="#/publications/circuit-verification-code">Patent application &rarr;</a></span></p></li>
+<li><time datetime="2026">2026</time><p>🎉 VeriChat accepted at IEEE COINS 2026!<span class="news-links"><a href="#/publications/verichat">VeriChat &rarr;</a></span></p></li>
+<li><time datetime="2025-12">December 2025</time><p>🎓 Officially Dr. Saha! Ph.D. from the University of Florida<span class="news-links"><a href="#/education">Education &rarr;</a></span></p></li>
+<li><time datetime="2025-11">November 2025</time><p>🚀 New chapter: Senior R&amp;D Engineer at Caspia Technologies<span class="news-links"><a href="#/experience">Experience &rarr;</a></span></p></li>
+<li><time datetime="2025-09">September 2025</time><p>✅ Ph.D. dissertation defended!<span class="news-links"><a href="https://patron.uflib.ufl.edu/UFE0062879/00001">Dissertation &rarr;</a></span></p></li>
+</ul>
+</div>
+<button aria-controls="news-viewport" aria-expanded="false" class="news-expand" hidden="" type="button">Show all news <span aria-hidden="true">↓</span></button>
+</section>
+</div>
+</section>
+<section class="page" data-route="/projects" data-description="Explore Dipayan Saha&#x27;s research in agentic AI, hardware security verification, language models, and power side-channel analysis." id="projects">
+<div class="page-heading"><h1 class="sr-only">Research</h1></div>
+<div class="cards" id="project-index">
+<div class="card">
+<div class="eyebrow">Agentic LLM • 2025</div>
+<h3>SV‑LLM</h3>
+<p>Multi‑agent assistant for SoC security: Q&amp;A, asset identification, threat modeling, test plan &amp;
             testbench generation, property generation, bug detection.</p>
-        </div>
-        <div class="card">
-          <div class="eyebrow">RAG + Evaluation • 2025</div>
-          <h3>VeriChat</h3>
-          <p>Multi‑retriever chatbot for hardware security verification with structured data, algorithmic, and app layers.</p>
-        </div>
-        <div class="card">
-          <div class="eyebrow">Policy Gen • HOST’25</div>
-          <h3>SoCureLLM</h3>
-          <p>LLM‑driven large‑scale SoC security verification and <b>policy generation</b>; tackles vulnerabilities across SoC blocks.</p>
-        </div>
-        <div class="card">
-          <div class="eyebrow">Threat Modeling • VTS’25</div>
-          <h3>ThreatLens</h3>
-          <p>LLM‑guided threat modeling + security test plan generation with interactive flows.</p>
-        </div>
-        <div class="card">
-          <div class="eyebrow">Fine‑tuning • VTS’25</div>
-          <h3>BugWhisperer</h3>
-          <p>Fine‑tuned LLMs for <b>SoC hardware vulnerability detection</b> in RTL (Verilog).</p>
-        </div>
-        <div class="card">
-          <div class="eyebrow">PD‑PSC • ISCAS’25</div>
-          <h3>Power Side‑Channel @ Layout</h3>
-          <p>GNN‑based holistic PSC leakage assessment at physical design; cell‑level (PDI‑PSC) with MLP.</p>
-        </div>
+<div class="project-links"><a href="https://arxiv.org/abs/2506.20415" rel="noreferrer" target="_blank">Preprint</a></div>
+</div>
+<div class="card">
+<div class="eyebrow">RAG + Evaluation • 2025</div>
+<h3>VeriChat</h3>
+<p>Multi‑retriever chatbot for hardware security verification with structured data, algorithmic, and app layers.</p>
+</div>
+<div class="card">
+<div class="eyebrow">Policy Gen • HOST’25</div>
+<h3>SoCureLLM</h3>
+<p>LLM‑driven large‑scale SoC security verification and <b>policy generation</b>; tackles vulnerabilities across SoC blocks.</p>
+<div class="project-links"><a href="https://doi.org/10.1109/HOST64725.2025.11050068" rel="noreferrer" target="_blank">Paper</a></div>
+</div>
+<div class="card">
+<div class="eyebrow">Threat Modeling • VTS’25</div>
+<h3>ThreatLens</h3>
+<p>LLM‑guided threat modeling + security test plan generation with interactive flows.</p>
+<div class="project-links"><a href="https://doi.org/10.1109/VTS65138.2025.11022932" rel="noreferrer" target="_blank">Paper</a></div>
+</div>
+<div class="card">
+<div class="eyebrow">Fine‑tuning • VTS’25</div>
+<h3>BugWhisperer</h3>
+<p>Fine‑tuned LLMs for <b>SoC hardware vulnerability detection</b> in RTL (Verilog).</p>
+<div class="project-links"><a href="https://doi.org/10.1109/VTS65138.2025.11022958" rel="noreferrer" target="_blank">Paper</a></div>
+</div>
+<div class="card">
+<div class="eyebrow">PD‑PSC • ISCAS’25</div>
+<h3>Power Side‑Channel @ Layout</h3>
+<p>GNN‑based holistic PSC leakage assessment at physical design; cell‑level (PDI‑PSC) with MLP.</p>
+</div>
+</div>
+</section>
+<section class="page" data-route="/publications" data-description="Research publications, preprints, and a patent application by Dipayan Saha, organized by year with authors, venues, manuscript links, and paper details." id="publications">
+<h1 class="sr-only">Publications</h1>
+<form aria-label="Find publications" class="publication-filters" id="publication-filters" role="search">
+<label class="publication-search-label" for="publication-search">Find a publication<input autocomplete="off" id="publication-search" placeholder="Title, author, venue, or topic" type="search"/></label>
+<label for="publication-year">Year<select id="publication-year"><option value="">All years</option></select></label>
+<label for="publication-type">Type<select id="publication-type"><option value="">All types</option><option value="journal">Journal articles</option><option value="conference">Conference papers</option><option value="preprint">Preprints</option><option value="patent">Patent applications</option></select></label>
+</form>
+<p aria-live="polite" class="publication-count" id="publication-count" role="status">25 records · Newest year first</p>
+<div id="publication-list">
+<section class="publication-year-group"><h2 class="publication-year-heading">2027</h2>
+<article class="publication-entry"><div class="publication-title-row"><h3>SecID: An LLM-Guided Framework for Threat-Aware Secondary Asset Identification with Quantitative RTL Analysis</h3></div><div class="publication-label"><span class="publication-type conference">Conference paper</span><span class="publication-status">Accepted</span></div><p class="publication-authors">Md. Ajoad Hasan, Dipayan Saha, Upoma Das, Sujan Kumar Saha, Mark Tehranipoor, Farimah Farahmandi</p><p class="publication-venue">IEEE/ACM Design, Automation and Test in Europe Conference (DATE)</p><p class="publication-date">Publication year: 2027</p></article>
+</section>
+<section class="publication-year-group"><h2 class="publication-year-heading">2026</h2>
+<article class="publication-entry"><div class="publication-title-row"><h3>Assertain: Automated Security Assertion Generation Using Large Language Models</h3><a class="manuscript-link" href="https://arxiv.org/abs/2604.01583" target="_blank" rel="noopener noreferrer">View preprint</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Shams Tarek, Dipayan Saha, Khan Thamid Hasan, Sujan Kumar Saha, Mark Tehranipoor, Farimah Farahmandi</p><p class="publication-venue">IEEE Microelectronics Design and Test Symposium (MDTS)</p><p class="publication-date">Publication year: 2026 &middot; Preprint submitted: 2 April 2026</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>System for Correction of Circuit Verification Code</h3><a class="manuscript-link" href="https://patents.google.com/patent/US20260080138A1/en" target="_blank" rel="noopener noreferrer">View patent</a></div><div class="publication-label"><span class="publication-type patent">Patent application</span></div><p class="publication-authors">Chandra Bhagavatula, Ryan Eiger, Javad Ghasemi, Shivang Ghetia, Ross Harding, Kartik Hegde, Joseph Miller, Hamid Shojaei, Vineet Thumuluri, Artem Bakalov, Dipayan Saha</p><p class="publication-venue">U.S. Patent Application Publication</p><p class="publication-date">Publication year: 2026 &middot; Published: 19 March 2026</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>LAsset: An LLM-assisted Security Asset Identification Framework for System-on-Chip (SoC) Verification</h3><a class="manuscript-link" href="https://arxiv.org/abs/2601.02624" target="_blank" rel="noopener noreferrer">View preprint</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Md. Ajoad Hasan, Dipayan Saha, Khan Thamid Hasan, Nashmin Alam, Azim Uddin, Sujan Kumar Saha, Mark Tehranipoor, Farimah Farahmandi</p><p class="publication-venue">IEEE/ACM Design, Automation and Test in Europe Conference (DATE)</p><p class="publication-date">Publication year: 2026 &middot; Preprint submitted: 6 January 2026</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>VeriChat: An Agentic Conversational AI Assistant for Hardware Security Verification</h3><a class="manuscript-link" href="https://doi.org/10.1109/COINS69995.2026.11715649" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span><span class="publication-status">Accepted</span></div><p class="publication-authors">Dipayan Saha, Shams Tarek, Khan Thamid Hasan, Sujan Kumar Saha, Mark Tehranipoor, Farimah Farahmandi</p><p class="publication-venue">IEEE International Conference on Omni-Layer Intelligent Systems (COINS)</p><p class="publication-date">Publication year: 2026</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>Threat2SVA: Threat Model and CWE-Aware Security Assertion Generation Using LLM</h3><a class="manuscript-link" href="https://tehranipoor.ece.ufl.edu/publications/" target="_blank" rel="noopener noreferrer">View publication listing</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Shams Tarek, Dipayan Saha, Sujan Kumar Saha, Mark Tehranipoor, Farimah Farahmandi</p><p class="publication-venue">Government Microcircuit Applications and Critical Technology Conference (GOMACTech)</p><p class="publication-date">Publication year: 2026</p></article>
+</section>
+<section class="publication-year-group"><h2 class="publication-year-heading">2025</h2>
+<article class="publication-entry"><div class="publication-title-row"><h3>SV-LLM: An Agentic Approach for SoC Security Verification using Large Language Models</h3><a class="manuscript-link" href="https://arxiv.org/abs/2506.20415" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type preprint">Preprint</span></div><p class="publication-authors">Dipayan Saha, Shams Tarek, Hasan Al Shaikh, Khan Thamid Hasan, Pavan Sai Nalluri, Md. Ajoad Hasan, Nashmin Alam, Jingbo Zhou, Sujan Kumar Saha, Mark Tehranipoor, Farimah Farahmandi</p><p class="publication-venue">arXiv, cs.CR / cs.AI / cs.MA</p><p class="publication-date">Publication year: 2025 &middot; First submitted: 25 June 2025</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>ThreatLens: LLM-guided Threat Modeling and Test Plan Generation for Hardware Security Verification</h3><a class="manuscript-link" href="https://doi.org/10.1109/VTS65138.2025.11022932" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Dipayan Saha, Hasan Al Shaikh, Shams Tarek, Farimah Farahmandi</p><p class="publication-venue">IEEE VLSI Test Symposium (VTS)</p><p class="publication-date">Publication year: 2025</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>BugWhisperer: Fine-Tuning LLMs for SoC Hardware Vulnerability Detection</h3><a class="manuscript-link" href="https://doi.org/10.1109/VTS65138.2025.11022958" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Shams Tarek, Dipayan Saha, Sujan Kumar Saha, Farimah Farahmandi</p><p class="publication-venue">IEEE VLSI Test Symposium (VTS)</p><p class="publication-date">Publication year: 2025</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>Physical Design-Aware Power Side-Channel Leakage Assessment Framework using Deep Learning</h3><a class="manuscript-link" href="https://doi.org/10.1109/ISCAS56072.2025.11043283" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Dipayan Saha, Jingbo Zhou, Farimah Farahmandi</p><p class="publication-venue">IEEE International Symposium on Circuits and Systems (ISCAS)</p><p class="publication-date">Publication year: 2025</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>Enhancing Hardware Security: Detecting Vulnerabilities in HDL Codes Using Fine-Tuned Large Language Model</h3><a class="manuscript-link" href="https://gomactech.net/assets/pdf/2025_GOMACTech_Program.pdf" target="_blank" rel="noopener noreferrer">View program</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Dipayan Saha, Sujan Kumar Saha, Jingbo Zhou, Mark Tehranipoor, Farimah Farahmandi</p><p class="publication-venue">Government Microcircuit Applications and Critical Technology Conference (GOMACTech)</p><p class="publication-date">Publication year: 2025</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>SoCureLLM: An LLM-Driven Approach for Large-Scale System-on-Chip Security Verification and Policy Generation</h3><a class="manuscript-link" href="https://doi.org/10.1109/HOST64725.2025.11050068" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Shams Tarek, Dipayan Saha, Sujan Kumar Saha, Mark Tehranipoor, Farimah Farahmandi</p><p class="publication-venue">IEEE International Symposium on Hardware Oriented Security and Trust (HOST)</p><p class="publication-date">Publication year: 2025</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>Trusting the Machine: How Secure is LLM-Generated RTL Code?</h3><a class="manuscript-link" href="https://ieeexplore.ieee.org/abstract/document/11189213" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Zahin Ibnat, P. E. Calzada, Dipayan Saha, Hasan Al Shaikh, Sujan Kumar Saha, Farimah Farahmandi, Mark Tehranipoor</p><p class="publication-venue">ACM/IEEE International Symposium on Machine Learning for CAD (MLCAD)</p><p class="publication-date">Publication year: 2025</p></article>
+</section>
+<section class="publication-year-group"><h2 class="publication-year-heading">2024</h2>
+<article class="publication-entry"><div class="publication-title-row"><h3>LLM for SoC Security: A Paradigm Shift</h3><a class="manuscript-link" href="https://doi.org/10.1109/ACCESS.2024.3427369" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type journal">Journal article</span></div><p class="publication-authors">Dipayan Saha, Shams Tarek, Katayoon Yahyaei, Sujan Kumar Saha, Jingbo Zhou, Mark Tehranipoor, Farimah Farahmandi</p><p class="publication-venue">IEEE Access</p><p class="publication-date">Publication year: 2024</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>Empowering Hardware Security with LLM: The Development of a Vulnerable Hardware Database</h3><a class="manuscript-link" href="https://doi.org/10.1109/HOST55342.2024.10545393" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Dipayan Saha, Katayoon Yahyaei, Sujan Kumar Saha, Mark Tehranipoor, Farimah Farahmandi</p><p class="publication-venue">IEEE International Symposium on Hardware Oriented Security and Trust (HOST)</p><p class="publication-date">Publication year: 2024</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>DL-SCADS: Deep Learning-Based Post-Silicon Side-Channel Analysis Using Decomposed Signal</h3><a class="manuscript-link" href="https://doi.org/10.1109/IEEECONF60004.2024.10942736" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Dipayan Saha, Farimah Farahmandi</p><p class="publication-venue">Asilomar Conference on Signals, Systems, and Computers</p><p class="publication-date">Publication year: 2024</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>LLM4Sec: Embracing Large Language Model for System-on-Chip Security</h3><a class="manuscript-link" href="https://gomactech.net/assets/pdf/GOMAC_2024_COV_TXT.pdf" target="_blank" rel="noopener noreferrer">View program</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Dipayan Saha, et al.</p><p class="publication-venue">Government Microcircuit Applications and Critical Technology Conference (GOMACTech)</p><p class="publication-date">Publication year: 2024</p></article>
+</section>
+<section class="publication-year-group"><h2 class="publication-year-heading">2022</h2>
+<article class="publication-entry"><div class="publication-title-row"><h3>Secure Physical Design</h3><a class="manuscript-link" href="https://eprint.iacr.org/2022/891" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type preprint">Preprint</span></div><p class="publication-authors">Sukanta Dey, Jungmin Park, Nitin Pundir, Dipayan Saha, Amit Mazumder Shuvo, Dhwani Mehta, Navid Asadi, Fahim Rahman, Farimah Farahmandi, Mark Tehranipoor</p><p class="publication-venue">IACR Cryptology ePrint Archive, Paper 2022/891</p><p class="publication-date">Publication year: 2022 &middot; Archive approval: 8 July 2022</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>PQC-SEP: Power Side-channel Evaluation Platform for Post-Quantum Cryptography Algorithms</h3><a class="manuscript-link" href="https://eprint.iacr.org/2022/527" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type preprint">Preprint</span></div><p class="publication-authors">Jungmin Park, N. Nalla Anandakumar, Dipayan Saha, Dhwani Mehta, Nitin Pundir, Fahim Rahman, Farimah Farahmandi, Mark M. Tehranipoor</p><p class="publication-venue">IACR Cryptology ePrint Archive, Paper 2022/527</p><p class="publication-date">Publication year: 2022 &middot; Submitted: 10 May 2022</p></article>
+</section>
+<section class="publication-year-group"><h2 class="publication-year-heading">2021</h2>
+<article class="publication-entry"><div class="publication-title-row"><h3>Prediction of instantaneous likeability of advertisements using deep learning</h3><a class="manuscript-link" href="https://doi.org/10.1049/ccs2.12022" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type journal">Journal article</span></div><p class="publication-authors">Dipayan Saha, S. M. Mahbubur Rahman, Mohammad Tariqul Islam, M. Omair Ahmad, M. N. S. Swamy</p><p class="publication-venue">Cognitive Computation and Systems</p><p class="publication-date">Publication year: 2021</p></article>
+</section>
+<section class="publication-year-group"><h2 class="publication-year-heading">2020</h2>
+<article class="publication-entry"><div class="publication-title-row"><h3>Comprehensive NILM Framework: Device Type Classification and Device Activity Status Monitoring Using Capsule Network</h3><a class="manuscript-link" href="https://doi.org/10.1109/ACCESS.2020.3027664" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type journal">Journal article</span></div><p class="publication-authors">Dipayan Saha, Arnab Bhattacharjee, Dhiman Chowdhury, Eklas Hossain, Md. Moinul Islam</p><p class="publication-venue">IEEE Access</p><p class="publication-date">Publication year: 2020</p></article>
+</section>
+<section class="publication-year-group"><h2 class="publication-year-heading">2019</h2>
+<article class="publication-entry"><div class="publication-title-row"><h3>Eye Gaze Controlled Immersive Video Navigation System for Disabled People</h3><a class="manuscript-link" href="https://doi.org/10.1109/R10-HTC47129.2019.9042470" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Dipayan Saha, A. Q. M. S. Sayyed, A. F. M. Saif, Celia Shahnaz, S. A. Fattah</p><p class="publication-venue">IEEE Region 10 Humanitarian Technology Conference (R10-HTC)</p><p class="publication-date">Publication year: 2019</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>Effectiveness of Convolutional and Capsule Network in Malaria Parasite Detection</h3><a class="manuscript-link" href="https://doi.org/10.1109/SPICSCON48833.2019.9065074" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">A. Q. M. S. Sayyed, Dipayan Saha, A. R. Hossain, Celia Shahnaz</p><p class="publication-venue">IEEE International Conference on Signal Processing, Information, Communication &amp; Systems (SPICSCON)</p><p class="publication-date">Publication year: 2019</p></article>
+</section>
+<section class="publication-year-group"><h2 class="publication-year-heading">2018</h2>
+<article class="publication-entry"><div class="publication-title-row"><h3>Deep Learning-Based Eye Gaze Controlled Robotic Car</h3><a class="manuscript-link" href="https://doi.org/10.1109/R10-HTC.2018.8629836" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Dipayan Saha, et al.</p><p class="publication-venue">IEEE Region 10 Humanitarian Technology Conference (R10-HTC)</p><p class="publication-date">Publication year: 2018</p></article>
+<article class="publication-entry"><div class="publication-title-row"><h3>A Variational Step for Reduction of Mixed Gaussian-Impulse Noise from Images</h3><a class="manuscript-link" href="https://doi.org/10.1109/ICECE.2018.8636754" target="_blank" rel="noopener noreferrer">View manuscript</a></div><div class="publication-label"><span class="publication-type conference">Conference paper</span></div><p class="publication-authors">Mohammad Tariqul Islam, Dipayan Saha, S. M. Mahbubur Rahman, M. Omair Ahmad, M. N. S. Swamy</p><p class="publication-venue">International Conference on Electrical and Computer Engineering (ICECE)</p><p class="publication-date">Publication year: 2018</p></article>
+</section>
+</div>
+</section>
+<section class="page" data-route="/experience" data-description="Dipayan Saha&#x27;s engineering, research, and teaching experience at Caspia Technologies, ChipStack, the University of Florida, BUET, DESCO, and Sonargaon University." id="experience">
+<h1 class="sr-only">Experience</h1>
+<nav aria-label="Experience page sections" class="experience-jumps">
+<button data-scroll-to="professional-experience" type="button">Professional experience <span aria-hidden="true">↓</span></button>
+<button data-scroll-to="research-experience" type="button">Research <span aria-hidden="true">↓</span></button><button data-scroll-to="teaching-experience" type="button">Teaching <span aria-hidden="true">↓</span></button>
+<a href="#/education">Education <span aria-hidden="true">↗</span></a>
+</nav>
+<section aria-labelledby="professional-heading" class="experience-section" id="professional-experience">
+<h2 id="professional-heading">Professional experience</h2>
+<div class="career-list">
+<article class="career-entry current-role">
+<div class="career-date"><time datetime="2025-11">November 2025</time><span class="career-present">Present</span></div>
+<div class="career-body">
+<span class="current-role-label"><span aria-hidden="true"></span>Current position</span>
+<h3>Senior R&amp;D Engineer</h3>
+<div class="career-employer"><img alt="" class="career-logo career-logo-caspia" decoding="async" height="76" src="https://mma.prnewswire.com/media/2429043/Caspia_Technologies_Full_Dark_Logo_Logo.jpg?p=publish" width="100"/><p class="career-organization"><a href="https://caspiatechnologies.com/" rel="noopener noreferrer" target="_blank">Caspia Technologies <span aria-hidden="true">↗</span></a></p></div>
+<h4 class="career-topic">AI-driven hardware security verification</h4><ul class="career-contributions"><li>Lead R&amp;D for <strong>SVx</strong>, an AI-driven hardware security verification platform focused on assertion-based formal verification.</li><li>Design algorithms and agentic architectures to generate, refine, and validate <strong>SystemVerilog Assertions (SVA)</strong>.</li><li>Develop evaluation methodologies, benchmark suites, and testing pipelines to assess SVx correctness, quality, and formal verification performance.</li><li>Contribute to <strong>CODAx</strong>, a static security linter for hardware designs, through comprehensive security test suites and benchmarking methodologies.</li><li>Evaluate CODAx detection accuracy, analyze failure modes, and identify improvements to its security analysis capabilities.</li></ul>
+<figure class="career-demo" aria-labelledby="svx-demo-caption">
+  <div class="career-demo-player"><iframe src="https://www.youtube-nocookie.com/embed/uAjrKnuDSBM?rel=0" title="SVx hardware security verification demo" width="960" height="540" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>
+  <figcaption id="svx-demo-caption"><span>SVx demo</span><a href="https://www.youtube.com/watch?v=uAjrKnuDSBM" target="_blank" rel="noopener noreferrer">Watch on YouTube <span aria-hidden="true">&#8599;</span></a></figcaption>
+</figure>
+</div>
+</article>
+
+<article class="career-entry">
+<div class="career-date"><time datetime="2024-05">May 2024</time><span>– August 2024</span></div>
+<div class="career-body">
+<h3>Research Intern</h3>
+<div class="career-employer"><img alt="" class="career-logo career-logo-chipstack" decoding="async" height="76" src="https://cdn.prod.website-files.com/63c578f55c1979a2be474264/69154aa2f76c5d410fa6edf0_RBfJBASRFw-_50nSpbQF2Gs2qjGg_27zuc8Iqh7c4uw.jpeg" width="100"/><p class="career-organization"><a href="https://www.cadence.com/en_US/home/tools/system-design-and-verification/chipstack-ai-superagent.html" rel="noopener noreferrer" target="_blank">ChipStack Inc.</a></p></div>
+
+<p class="career-supervisor"><span>Supervisor</span> <a href="https://www.chandrab.page/" target="_blank" rel="noopener noreferrer">Chandra Bhagavatula</a>, Chief Scientist, ChipStack Inc.</p><h4 class="career-topic">LLMs in formal verification</h4><ul class="career-contributions"><li>Built training and evaluation pipelines for an LLM-driven, knowledge-distillation-based syntax correction framework for assertion-based formal verification.</li><li>Generated a training dataset of <strong>20,000 SystemVerilog assertions</strong> and fine-tuned open-source LLMs for syntax correction.</li><li>Built benchmarks to assess the quality of SVA generation.</li></ul></div>
+</article>
+<article class="career-entry">
+<div class="career-date"><time datetime="2020-03">March 2020</time><span>– December 2020</span></div>
+<div class="career-body">
+<h3>Assistant Engineer</h3><div class="career-employer"><img alt="" class="career-logo career-logo-desco" decoding="async" height="76" src="https://upload.wikimedia.org/wikipedia/commons/3/32/Logo_of_DESCO.svg" width="100"/><p class="career-organization"><a href="https://desco.gov.bd/" rel="noopener noreferrer" target="_blank">Dhaka Electric Supply Company Limited (DESCO)</a></p></div><p class="career-affiliation">Dhaka, Bangladesh</p>
+
+</div>
+</article>
+</div>
+</section>
+<section aria-labelledby="research-experience-heading" class="experience-section" id="research-experience"><h2 id="research-experience-heading">Research experience</h2><div class="career-list"><article class="career-entry">
+<div class="career-date"><time datetime="2021-01">January 2021</time><span>– August 2025</span></div>
+<div class="career-body">
+<h3>Graduate Research Assistant</h3>
+<div class="career-employer"><img alt="" class="career-logo career-logo-fics" decoding="async" height="76" src="assets/organizations/FICS-Logo.png" width="100"/><p class="career-organization"><a href="https://fics.institute.ufl.edu/" rel="noopener noreferrer" target="_blank">Florida Institute for Cybersecurity (FICS)</a></p></div>
+<p class="career-affiliation">University of Florida</p>
+
+
+<h4 class="career-topic">LLMs for SoC security verification</h4><ul class="career-contributions"><li><strong>SV-LLM:</strong> Led development of a multi-agent assistant for security Q&amp;A, asset identification, threat modeling, test plans, testbenches, security properties, and bug detection.</li><li><strong>VeriChat:</strong> Developed a multi-retriever chatbot for hardware security verification, including its data, algorithmic, and application layers.</li><li><strong>Vulnerability detection:</strong> Fine-tuned open-source LLMs to detect security vulnerabilities in Verilog designs.</li><li><strong>Hardware security framework:</strong> Designed a prompting-based workflow for inserting, detecting, and mitigating hardware vulnerabilities.</li><li><strong>HDL security database:</strong> Generated a dataset of <strong>10,000 vulnerable HDL designs</strong> using an LLM-driven framework.</li><li><strong>Asset identification:</strong> Worked on agentic flows for identifying security assets in RTL designs.</li><li><strong>Threat modeling:</strong> Worked on interactive conversational flows for security threat modeling and test plan generation.</li><li><strong>SoCureLLM:</strong> Contributed to LLM-based vulnerability identification in large SoC designs and generation of a comprehensive security policy database.</li><li><strong>Testbench generation:</strong> Contributed to an LLM-driven framework to validate buggy Verilog designs.</li><li><strong>LLM-generated RTL:</strong> Analyzed trustworthiness, weaknesses, and compliance with hardware security requirements.</li><li><strong>Monolithic Power Systems collaboration:</strong> Assisted with an LLM-driven chatbot for analog design product search and related queries.</li></ul><h4 class="career-topic">Power side-channel analysis at physical layout</h4><ul class="career-contributions"><li>Developed <strong>PD-PSC</strong>, a graph neural network framework for holistic power side-channel vulnerability assessment at the physical design stage.</li><li>Established <strong>PDI-PSC</strong>, a multilayer perceptron approach for cell-level, physical-design-aware power side-channel vulnerability prediction.</li></ul><h4 class="career-topic">Post-silicon power side-channel analysis</h4><ul class="career-contributions"><li>Developed a framework combining deep learning and signal processing to extract secret keys from power traces for <strong>PQC, AES, and EdDSA</strong> algorithms.</li></ul><div class="career-research-links"><span>Related research</span><a href="#/projects/sv-llm">SV-LLM ↗</a><a href="#/projects/verichat">VeriChat ↗</a><a href="#/projects/socurellm">SoCureLLM ↗</a><a href="#/projects/threatlens">ThreatLens ↗</a></div></div>
+</article><article class="career-entry"><div class="career-date"><span>2018 – 2019</span></div><div class="career-body"><h3>Undergraduate Research Assistant</h3><div class="career-employer"><img alt="" class="career-logo career-logo-buet" decoding="async" height="76" src="https://eee.buet.ac.bd/outreach/branding/BUET_logo_color.svg" width="100"/><p class="career-organization">Digital Image Processing Research Group</p></div><p class="career-affiliation"><a href="https://www.buet.ac.bd/" rel="noopener noreferrer" target="_blank">Bangladesh University of Engineering and Technology (BUET)</a></p><p class="career-supervisor"><span>Supervisor</span> Dr. S. M. Mahbubur Rahman, Professor, EEE, BUET</p><ul class="career-contributions"><li>Developed a CNN-LSTM architecture to predict frame-by-frame advertisement likeability from audiovisual content.</li></ul></div></article><article class="career-entry"><div class="career-date"><span>2018 – 2020</span></div><div class="career-body"><h3>Research Volunteer</h3><div class="career-employer"><img alt="" class="career-logo career-logo-buet" decoding="async" height="76" src="https://eee.buet.ac.bd/outreach/branding/BUET_logo_color.svg" width="100"/><p class="career-organization">Digital Signal Processing Research Group</p></div><p class="career-affiliation"><a href="https://www.buet.ac.bd/" rel="noopener noreferrer" target="_blank">Bangladesh University of Engineering and Technology (BUET)</a></p><p class="career-supervisor"><span>Supervisor</span> Dr. Celia Shahnaz, Professor, EEE, BUET</p><ul class="career-contributions"><li>Implemented signal processing and deep learning techniques for biomedical applications and humanitarian technology.</li></ul></div></article></div></section><section aria-labelledby="teaching-heading" class="experience-section" id="teaching-experience">
+<h2 id="teaching-heading">Teaching</h2>
+<div class="career-list">
+<article class="career-entry">
+<div class="career-date"><span>Spring 2025</span></div>
+<div class="career-body">
+<h3>Supervised Teaching Assistant</h3><div class="career-employer"><img alt="" class="career-logo career-logo-uf" decoding="async" height="76" src="https://upload.wikimedia.org/wikipedia/commons/8/8e/University_of_Florida_logo.svg" width="100"/><p class="career-organization"><a href="https://www.ufl.edu/" rel="noopener noreferrer" target="_blank">University of Florida</a></p></div>
+<p class="career-description">EEL6935 — CAD for Hardware Security Validation.</p>
+<p class="career-description">Course support under <a href="https://farimah.ece.ufl.edu/" rel="noopener noreferrer" target="_blank">Prof. Farimah Farahmandi</a>.</p>
+</div>
+</article>
+<article class="career-entry">
+<div class="career-date"><time datetime="2019-01">January 2019</time><span>– February 2020</span></div>
+<div class="career-body">
+<h3>Lecturer (Full-time)</h3><div class="career-employer"><img alt="" class="career-logo career-logo-sonargaon" decoding="async" height="76" src="https://i.vimeocdn.com/portrait/93054375_640x640" width="100"/><p class="career-organization"><a href="https://su.edu.bd/" rel="noopener noreferrer" target="_blank">Sonargaon University</a></p></div>
+<p class="career-description">Full-time lecturer, Sonargaon University, Dhaka, Bangladesh.</p>
+</div>
+</article>
+</div>
+</section>
+<nav aria-label="Related pages" class="experience-related"><a href="#/talks">Talks &amp; Presentations →</a><a href="#/services">Services →</a><a href="#/awards">Media &amp; Awards →</a></nav>
+</section>
+<section class="page education-page" data-route="/education" data-description="Dipayan Saha&#x27;s education at the University of Florida and BUET, including doctoral research and his dissertation on LLM-driven SoC security verification." id="education">
+  <div class="education-page-heading"><h1 class="sr-only">Education</h1><a class="education-career-link" href="#/experience">View experience <span aria-hidden="true">&#8599;</span></a></div>
+
+  <article class="education-feature" aria-labelledby="doctoral-title">
+    <div class="education-feature-header"><span class="education-stage">Doctoral research</span></div>
+    <h2 id="doctoral-title">Ph.D. in Electrical &amp;<br class="education-desktop-break"> Computer Engineering</h2>
+    <div class="education-institution"><img class="education-logo education-logo-uf" src="https://upload.wikimedia.org/wikipedia/commons/8/8e/University_of_Florida_logo.svg" alt="" width="76" height="78" decoding="async"><p class="education-university"><a href="https://www.ufl.edu/" target="_blank" rel="noopener noreferrer">University of Florida</a><span class="education-location">Gainesville, Florida</span></p></div>
+    <div class="education-feature-body">
+      <div class="education-dissertation">
+        <p class="education-field-label">Dissertation</p>
+        <h3><a href="https://patron.uflib.ufl.edu/UFE0062879/00001" target="_blank" rel="noopener noreferrer">Large Language Model-Driven Security Verification of System-on-Chips</a></h3>
+        <a class="btn education-dissertation-link" href="https://patron.uflib.ufl.edu/UFE0062879/00001" target="_blank" rel="noopener noreferrer">Read dissertation <span aria-hidden="true">&#8599;</span></a>
       </div>
-    </section>
+      <dl class="education-supervision">
+        <div><dt>Advisor</dt><dd><a href="https://farimah.ece.ufl.edu/" target="_blank" rel="noopener noreferrer">Prof. Farimah Farahmandi <span aria-hidden="true">&#8599;</span></a></dd></div>
+        <div><dt>Final examination</dt><dd><time datetime="2025-09-18">18 September 2025</time></dd></div>
+      </dl>
+    </div>
+  </article>
 
-    <!-- Publications -->
-    <section id="publications" class="page" data-route="/publications">
-      <h2>Publications</h2>
-      <p class="muted">Numbers reflect your CV snapshot (updated Oct 2025).</p>
-      <details open>
-        <summary>Journals (3)</summary>
-        <ol>
-          <li>LLM for SoC Security: A Paradigm Shift — <b>IEEE Access, 2024</b>. doi:10.1109/ACCESS.2024.3427369.</li>
-          <li>Prediction of instantaneous likeability of advertisements — <b>Cognitive Computation and Systems, 2021</b>.</li>
-          <li>Comprehensive NILM Framework with Capsule Networks — <b>IEEE Access, 2020</b>.</li>
-        </ol>
-      </details>
-      <details>
-        <summary>Conference Proceedings (13)</summary>
-        <ol>
-          <li>ThreatLens — <b>VTS 2025</b>, doi:10.1109/VTS65138.2025.11022932.</li>
-          <li>BugWhisperer — <b>VTS 2025</b>, doi:10.1109/VTS65138.2025.11022958.</li>
-          <li>PD‑PSC — <b>ISCAS 2025</b>, doi:10.1109/ISCAS56072.2025.11043283.</li>
-          <li>Vulnerabilities in HDL via fine‑tuned LLM — <b>GOMACTech 2025</b>.</li>
-          <li>SoCureLLM — <b>HOST 2025</b>, doi:10.1109/HOST64725.2025.11050068.</li>
-          <li>Vulnerable Hardware Database — <b>HOST 2024</b>, doi:10.1109/HOST55342.2024.10545393.</li>
-          <li>Trusting the Machine: LLM‑generated RTL — <b>MLCAD 2025</b>.</li>
-          <li>DL‑SCADS (post‑silicon PSC) — <b>Asilomar 2024</b>, doi:10.1109/IEEECONF60004.2024.10942736.</li>
-          <li>LLM4Sec — <b>GOMACTech 2024</b>.</li>
-          <li>Eye‑gaze video navigation — <b>R10‑HTC 2019</b>.</li>
-          <li>Malaria detection with CNN/CapsNet — <b>SPICSCON 2019</b> (Best Paper).</li>
-          <li>Eye‑gaze robotic car — <b>R10‑HTC 2018</b>.</li>
-          <li>Mixed Gaussian‑Impulse noise reduction — <b>ICECE 2018</b>.</li>
-        </ol>
-      </details>
-      <details>
-        <summary>Preprints (3)</summary>
-        <ol>
-          <li>SV‑LLM — arXiv:2506.20415 (2025).</li>
-          <li>Secure Physical Design — ePrint 2022/891.</li>
-          <li>PQC‑SEP — ePrint 2022/527.</li>
-        </ol>
-      </details>
-      <details>
-        <summary>Under Review (4) & Book Chapter</summary>
-        <ul>
-          <li>VeriChat (2025), BugBench (2025), Threat2SVA (2025), LAsset (2025).</li>
-          <li><b>Book Chapter</b>: LLM‑Based Security Verification: Vulnerability Detection and Analysis — in <i>LLM for SoC Security</i>, Springer (upcoming).</li>
-        </ul>
-      </details>
-    </section>
+  <div class="education-earlier-degrees">
+    <article class="education-degree" aria-labelledby="masters-title">
+      <div class="education-degree-header"><span class="education-stage">Master's</span><time datetime="2024-05">May 2024</time></div>
+      <h2 id="masters-title">M.Sc. in Electrical &amp; Computer Engineering</h2>
+      <div class="education-institution"><img class="education-logo education-logo-uf" src="https://upload.wikimedia.org/wikipedia/commons/8/8e/University_of_Florida_logo.svg" alt="" width="76" height="78" decoding="async"><p class="education-university"><a href="https://www.ufl.edu/" target="_blank" rel="noopener noreferrer">University of Florida</a><span class="education-location">Gainesville, Florida</span></p></div>
 
-    <!-- Experience -->
-    <section id="experience" class="page" data-route="/experience">
-      <h2>Experience</h2>
-      <div class="timeline">
-        <div class="item">
-          <div>Jan 2021 — Aug 2025</div>
-          <div>
-            <h3>Graduate Research Assistant — Florida Institute for Cybersecurity (FICS), UF</h3>
-            <p>LLM‑driven SoC security verification; SV‑LLM, VeriChat, SoCureLLM, ThreatLens; vulnerability detection; HDL security datasets; LLM‑driven testbench generation; analysis of LLM‑generated RTL.</p>
-          </div>
-        </div>
-        <div class="item">
-          <div>May — Aug 2024</div>
-          <div>
-            <h3>Research Intern — ChipStack Inc.</h3>
-            <p>Knowledge‑distillation based SVA syntax correction; 20k SVA dataset; training & evaluation pipelines; assertion quality benchmarks.</p>
-          </div>
-        </div>
-        <div class="item">
-          <div>Mar — Dec 2020</div>
-          <div>
-            <h3>Assistant Engineer — DESCO, Dhaka</h3>
-            <p>Power distribution engineering and operations.</p>
-          </div>
-        </div>
-        <div class="item">
-          <div>Jan 2019 — Feb 2020</div>
-          <div>
-            <h3>Lecturer — Sonargaon University</h3>
-            <p>Full‑time teaching in EEE; supervised projects; delivered core EEE curricula.</p>
-          </div>
-        </div>
-        <div class="item">
-          <div>Spring 2025</div>
-          <div>
-            <h3>Supervised Teaching Assistant — EEL6935 (CAD for HW Security Validation), UF</h3>
-            <p>Course support under Prof. Farahmandi.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    </article>
+    <article class="education-degree" aria-labelledby="bachelors-title">
+      <div class="education-degree-header"><span class="education-stage">Bachelor's</span><time datetime="2018-12">December 2018</time></div>
+      <h2 id="bachelors-title">B.Sc. in Electrical &amp; Electronic Engineering</h2>
+      <div class="education-institution"><img class="education-logo education-logo-buet" src="https://eee.buet.ac.bd/outreach/branding/BUET_logo_color.svg" alt="" width="76" height="76" decoding="async"><p class="education-university"><a href="https://www.buet.ac.bd/" target="_blank" rel="noopener noreferrer">Bangladesh University of Engineering and Technology</a><span class="education-location">Dhaka, Bangladesh</span></p></div>
 
-    <!-- Skills -->
-    <section id="skills" class="page" data-route="/skills">
-      <h2>Technical Skills</h2>
-      <div class="cards">
-        <div class="card">
-          <h3>LLMs & Agentic</h3>
-          <p>OpenAI API, Hugging Face, LangChain, LangGraph, CrewAI; FAISS, Pinecone, Weaviate, ChromaDB.</p>
-        </div>
-        <div class="card">
-          <h3>AI/ML</h3>
-          <p>PyTorch, TensorFlow, Keras, Scikit‑Learn; MLP, CNN, LSTM, GNN, Transformers; W&B.</p>
-        </div>
-        <div class="card">
-          <h3>EDA & HDLs</h3>
-          <p>Verilog/VHDL/SystemVerilog; Synopsys DC/VCS/PT/Formality; Cadence Innovus/Virtuoso/Voltus/Jasper; Xilinx Vivado; ModelSim.</p>
-        </div>
-        <div class="card">
-          <h3>Dev & MLOps</h3>
-          <p>Python, MATLAB, C; Bash, Tcl, JavaScript; React, Streamlit, Flask/FastAPI, Docker; GCP, AWS.</p>
-        </div>
-      </div>
-    </section>
+    </article>
+  </div>
 
-    <!-- Talks & Media -->
-    <section id="talks" class="page" data-route="/talks">
-      <h2>Talks, Demos & Media</h2>
-      <div class="grid">
-        <div class="card" style="grid-column: span 6">
-          <h3>Technical Talks</h3>
-          <ul>
-            <li>MEST Webinar (Sep 10, 2025): The Agentic Age — LLMs in Hardware Security Verification.</li>
-            <li>CAD4Sec Workshop @ DAC 2023: ChatGPT in SoC Security.</li>
-            <li>IEEE SPS Bangladesh (2019): Research & Funding Opportunities.</li>
-          </ul>
-        </div>
-        <div class="card" style="grid-column: span 6">
-          <h3>Hardware Demos</h3>
-          <ul>
-            <li>LLM for HW Security Verification — AICAD4Sec @ DAC 2025.</li>
-            <li>SV‑LLM demo — HOST 2025.</li>
-            <li>PD‑PSC (physical design PSC) — HOST 2023.</li>
-          </ul>
-        </div>
-        <div class="card" style="grid-column: span 6">
-          <h3>Posters</h3>
-          <ul>
-            <li>SoCureLLM — DAC 2024.</li>
-            <li>SVA Syntax KD — DAC 2025 (Accepted).</li>
-            <li>Quantitative PSC (pre‑silicon) — Florida Semiconductor Week 2023.</li>
-          </ul>
-        </div>
-        <div class="card" style="grid-column: span 6">
-          <h3>Media Coverage (Semiconductor Engineering)</h3>
-          <ul>
-            <li><a target="_blank" rel="noreferrer" href="https://semiengineering.com/hw-security-multi-agent-ai-assistant-leveraging-llms-to-automate-key-stages-of-soc-security-verification-u-of-florida/">Multi‑Agent HW Security Assistant</a></li>
-            <li><a target="_blank" rel="noreferrer" href="https://semiengineering.com/llm-based-agentic-framework-automating-hw-security-threat-modeling-and-test-plan-generation-u-of-florida/">Threat Modeling & Test Plans</a></li>
-            <li><a target="_blank" rel="noreferrer" href="https://semiengineering.com/an-llm-approach-for-large-scale-soc-security-verification-and-policy-generation-u-of-florida">Large‑Scale SoC Verification</a></li>
-            <li><a target="_blank" rel="noreferrer" href="https://semiengineering.com/tools-needed-to-track-catalog-hardware-vulnerabilities">Tracking HW Vulnerabilities</a></li>
-            <li><a target="_blank" rel="noreferrer" href="https://semiengineering.com/secure-physical-design-roadmap-enabling-end-to-end-trustworthy-ic-design-flow">Secure Physical Design Roadmap</a></li>
-            <li><a target="_blank" rel="noreferrer" href="https://semiengineering.com/fics-research-institute-detailed-assessment-of-the-pqc-candidates-to-power-side-channel-attacks/">PQC Side‑Channel Assessment</a></li>
-          </ul>
-        </div>
-      </div>
-    </section>
+  <div class="contact-strip education-contact">
+    <div><h2>Get in touch</h2><p>Let&rsquo;s talk about AI, hardware security, and research.</p></div>
+    <a class="btn" href="#/contact">Send a message <span aria-hidden="true">&#8599;</span></a>
+  </div>
+</section>
+<section class="page" data-route="/talks" data-description="Invited talks, hardware demonstrations, posters, and training modules by Dipayan Saha on AI and hardware security." id="talks">
+<div class="page-heading"><h1 class="sr-only">Talks &amp; Presentations</h1></div>
+<nav aria-label="Talks and Presentations page sections" class="experience-jumps"><button data-scroll-to="invited-talks-section" type="button">Invited Talks <span aria-hidden="true">↓</span></button><button data-scroll-to="hardware-demos-section" type="button">Hardware Demonstrations <span aria-hidden="true">↓</span></button><button data-scroll-to="posters-section" type="button">Posters <span aria-hidden="true">↓</span></button><button data-scroll-to="training-modules-section" type="button">Training Modules <span aria-hidden="true">↓</span></button></nav>
 
-    <!-- Achievements & Service -->
-    <section id="achievements" class="page" data-route="/achievements">
-      <h2>Achievements & Service</h2>
-      <div class="grid">
-        <div class="card" style="grid-column: span 6">
-          <h3>Awards & Grants</h3>
-          <ul>
-            <li>NSF Travel Grants — 2025, 2024, 2023, 2022</li>
-            <li>HOST 2022 Microelectronics Security Challenge — IP Security Track (Winner)</li>
-            <li>IEEE SPICSCON 2019 — Best Paper Award</li>
-            <li>Dean’s List, Govt. Merit Scholarships (HSC/SSC, Primary/Junior)</li>
-          </ul>
-        </div>
-        <div class="card" style="grid-column: span 6">
-          <h3>Professional Activities</h3>
-          <p>IEEE, ACM, IACR memberships; IEEE YP; IEEE SIGHT; Computer Society.</p>
-          <p style="margin-top:8px"><a class="btn secondary" href="#/reviews">See full reviewing & judging record →</a></p>
-        </div>
-        <div class="card" style="grid-column: span 6">
-          <h3>Mentorship</h3>
-          <ul>
-            <li>Gabriel A. Hernandez — data extraction pipeline</li>
-            <li>Pavan Sai Nalluri — frontend for security chatbot</li>
-            <li>Saibatapa Sen — security property annotation</li>
-            <li>Khan Thamid Hasan — LLM testbench generation</li>
-            <li>Md. Ajoad Hasan — LLM asset identification</li>
-            <li>Rasin M. Ihtemam — LLM‑guided RTL generation</li>
-            <li>Md. Touhidul Islam — data pipelines for chatbots</li>
-          </ul>
-        </div>
-        <div class="card" style="grid-column: span 6">
-          <h3>Volunteering</h3>
-          <ul>
-            <li>Conference Secretary, IEEE TENSYMP 2020</li>
-            <li>Membership Dev. Coordinator, IEEE SPS BD Chapter 2020</li>
-            <li>Session Management, SPICSCON 2019</li>
-            <li>IEEE Bangladesh Section Volunteer (2015–2020)</li>
-          </ul>
-        </div>
-      </div>
-    </section>
+<div class="grid"><section class="card service-card talk-card" id="invited-talks-section" aria-labelledby="invited-talks-heading"><h2 id="invited-talks-heading">Invited Talks</h2><ul class="talk-list"><li class="talk-entry"><div class="talk-text"><h3><a href="https://mestcenter.org/training/automating-and-scaling-formal-security-verification-in-the-agentic-era/" target="_blank" rel="noopener noreferrer">Automating and Scaling Formal Security Verification in the Agentic Era</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center Webinar</p><p class="talk-meta">Online &middot; 13 January 2027</p><p class="talk-people">With Hasan Al-Shaikh</p><p class="talk-note">Upcoming</p><div class="talk-abstract" hidden><p>Security flaws that reach silicon are often impossible to patch and can compromise every system built on the affected design. Formal security verification addresses this risk by exhaustively analyzing design behavior, providing rigorous evidence that a design meets its security requirements and exposing vulnerabilities that simulation is likely to miss. Applying it effectively, however, demands substantial engineering effort, beginning with determining what to verify: understanding complex RTL, identifying security assets, and defining threats, before writing properties and investigating formal results.</p><p>As designs grow, automating this work becomes essential to scaling security assurance. SVx, designed by Caspia Technologies, automates this work by combining large language models (LLMs) with RTL analysis and formal verification in an agentic workflow that mirrors how engineers approach security verification. Specialized AI agents work together to understand RTL and design specifications, identify security assets and threats, generate SystemVerilog Assertions (SVA) and security path checks, and carry them through formal verification. Engineers can review generated checks, trace their rationale to design evidence, and investigate results within a single, connected environment.</p><p>This webinar will explore how SVx brings these capabilities together to help engineering teams turn security intent into executable checks and actionable formal evidence. Attendees will gain practical insight into how agentic automation can reduce the effort required to adopt formal security verification, extend the reach of engineering expertise, and integrate security analysis earlier in hardware development.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://becithcon.org/2026/invited-talk/" target="_blank" rel="noopener noreferrer">Trust Starts with Hardware: Security Vulnerabilities in Medical Electronic Systems</a></h3><p class="talk-event">IEEE International Conference on Biomedical Engineering, Computer and Information Technology for Health (BECITHCON)</p><p class="talk-meta">IUBAT, Dhaka, Bangladesh (hybrid; presented online) &middot; September 2026</p><div class="talk-abstract" hidden><p>Modern medical electronics increasingly rely on sophisticated hardware platforms to perform sensing, computation, communication, and safety-critical control. From wearable health monitors and diagnostic equipment to infusion pumps and implantable medical devices, these systems process sensitive information and, in many cases, directly influence patient care. While medical-device cybersecurity has traditionally received significant attention at the software and communication levels, security vulnerabilities can also originate from the underlying hardware and may remain difficult to detect once a device is deployed. This talk will explore hardware security vulnerabilities in medical electronic systems and their potential consequences for device security, data confidentiality, system integrity, and patient safety. It will discuss different classes of hardware vulnerabilities and attacks, including weaknesses in hardware access control and debug interfaces, information leakage, insecure hardware communication, side-channel leakage, fault injection, electromagnetic and sensor-level attacks, and malicious hardware modifications. Selected real-world and research-demonstrated attacks on medical electronics will be used to illustrate how vulnerabilities at the hardware and physical layers can compromise otherwise trusted systems. The talk will further discuss how security considerations can be incorporated into the hardware design and verification process, with particular emphasis on identifying security-critical assets, modeling hardware threats, and formally verifying security requirements at the Register Transfer Level (RTL). Finally, emerging opportunities for using Large Language Models (LLMs) and agentic AI to assist hardware security analysis will be presented. By examining medical-device security from the hardware upward, this talk aims to highlight the importance of hardware security as a fundamental component in building secure, resilient, and trustworthy next-generation biomedical systems.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://nanohub.org/resources/43271" target="_blank" rel="noopener noreferrer">The Agentic Age: LLMs in Hardware Security Verification</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center Webinar</p><p class="talk-meta">Online &middot; 10 September 2025</p><div class="talk-abstract" hidden><p>Hardware security verification has become a critical bottleneck in modern system-on-chip (SoC) design, especially under aggressive time-to-market demands. Traditional methods rely heavily on manual effort and expert knowledge, making them resource-intensive, difficult to scale, and slow to adapt to evolving threats. Advancements in artificial intelligence (AI), particularly large language models (LLMs) and the rise of AI agents, present new opportunities to address these challenges.</p><p>This webinar will explore how emerging AI capabilities, particularly LLMs operating as intelligent agents, can transform hardware security verification. We will discuss how an agentic system can be developed to perform tasks such as security question answering, security asset identification, threat modeling, vulnerability detection, security property generation, and security-focused testbench creation through specialized AI agents. The session will cover methodologies including retrieval-augmented generation (RAG), prompting strategies, and parameter-efficient fine-tuning. Real-world demonstrations of an agentic assistant will show how these approaches enable automated, adaptable, and efficient verification flows. The webinar will conclude with a discussion of the future roadmap for AI-driven hardware security verification and its potential to reshape secure SoC design.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3>ChatGPT in SoC Security</h3><p class="talk-event">2nd CAD for Hardware Security (CAD4Sec) Workshop, 60th ACM/IEEE Design Automation Conference (DAC)</p><p class="talk-meta">San Francisco, CA, USA &middot; July 2023</p></div></li><li class="talk-entry"><div class="talk-text"><h3>IEEE Signal Processing Society Bangladesh Chapter: Research and Funding Opportunities</h3><p class="talk-event">University of Dhaka</p><p class="talk-meta">Dhaka, Bangladesh &middot; 7 September 2019</p></div></li></ul></section>
+<section class="card service-card talk-card" id="hardware-demos-section" aria-labelledby="hardware-demos-heading"><h2 id="hardware-demos-heading">Hardware Demonstrations</h2><ul class="talk-list"><li class="talk-entry" data-photo-src="assets/conference_photos/dac_2025_enhanced.jpg" data-photo-alt="Dipayan Saha speaking at a podium at DAC 2025, beside a projected slide titled &quot;Our Proposed SV-LLM and DeepChip&quot;" data-photo-position="0% 50%"><div class="talk-text"><h3>LLM for Hardware Security Verification</h3><p class="talk-event">3rd AI/CAD for Hardware Security (AICAD4Sec) Workshop, 62nd ACM/IEEE Design Automation Conference (DAC)</p><p class="talk-meta">San Francisco, CA, USA &middot; June 2025</p></div></li><li class="talk-entry" data-photo-src="assets/conference_photos/demo_svllm_host_2025.jpeg" data-photo-alt="Dipayan Saha demonstrating SV-LLM on a laptop to a visitor in front of the SV-LLM poster at HOST 2025"><div class="talk-text"><h3>SV-LLM: An Agentic LLM-Driven Framework for Hardware Security Verification</h3><p class="talk-event">IEEE International Symposium on Hardware Oriented Security and Trust (HOST)</p><p class="talk-meta">San Jose, CA, USA &middot; May 2025</p></div></li><li class="talk-entry" data-photo-src="assets/conference_photos/host2023_poster_presetation.jpeg" data-photo-alt="Dipayan Saha standing beside the poster &quot;AI-based Physical Design-Aware Power Side-Channel Leakage Assessment Framework&quot; at HOST 2023" data-photo-position="50% 22%"><div class="talk-text"><h3>AI-based Physical Design-Aware Power Side-Channel Leakage Assessment Framework</h3><p class="talk-event">IEEE International Symposium on Hardware Oriented Security and Trust (HOST)</p><p class="talk-meta">San Jose, CA, USA &middot; May 2023</p><p class="talk-people">With Gabriel A. Hernandez, Sukanta Dey, Mark Tehranipoor, Farimah Farahmandi</p></div></li></ul></section>
+<section class="card service-card talk-card" id="posters-section" aria-labelledby="posters-heading"><h2 id="posters-heading">Posters</h2><ul class="talk-list"><li class="talk-entry"><div class="talk-text"><h3><a href="https://62dac.conference-program.com/presentation/?id=RESEARCH2508&amp;sess=sess262" target="_blank" rel="noopener noreferrer">SystemVerilog Assertion Syntax Correction with Knowledge Distillation: Toward LLM-Guided Automated Hardware Verification</a></h3><p class="talk-event">62nd ACM/IEEE Design Automation Conference (DAC)</p><p class="talk-meta">San Francisco, CA, USA &middot; June 2025</p><p class="talk-people">With Chandra Bhagavatula, Ryan Eiger, Kartik Hegde, Hamid Shojaei, Farimah Farahmandi</p><p class="talk-note">Accepted</p><div class="talk-abstract" hidden><p>Automating syntax correction in SystemVerilog assertions (SVAs) is essential to streamline hardware verification workflows, reducing the need for laborious, time-consuming manual error correction. However, using proprietary large language models (LLMs) for this task poses challenges due to high costs, privacy concerns, limited access, and slow inference times. Additionally, a substantial performance gap exists between large proprietary models and smaller open-source alternatives in correcting syntax errors in SVAs. To address these challenges, we propose a knowledge distillation (KD)-based approach to transfer the syntax correction capabilities of a larger model to a smaller, open-source model. Our fine-tuned model achieves success rates of 97.77% and 95.69% across two benchmarks, proving it to be a precise, fast, cost-effective, and secure alternative to large proprietary models.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://61dac.conference-program.com/presentation/?id=RESEARCH1763&amp;sess=sess236" target="_blank" rel="noopener noreferrer">SoCureLLM: An LLM-driven Approach for Large-Scale System-on-Chip Security Verification and Policy Generation</a></h3><p class="talk-event">61st ACM/IEEE Design Automation Conference (DAC)</p><p class="talk-meta">San Francisco, CA, USA &middot; June 2024</p><p class="talk-people">With Shams Tarek, Sujan Kumar Saha, Mark Tehranipoor, Farimah Farahmandi</p><div class="talk-abstract" hidden><p>Contemporary methods for hardware security verification struggle with adaptability, scalability, and availability due to the increasing complexity of the modern System-on-Chips (SoCs). In this light, we introduce SoCureLLM, a Large Language Model (LLM)-based framework that excels in identifying security vulnerabilities within SoC designs and creating a comprehensive security policy database. This scalable framework processes varied, large-scale designs, overcoming token limitation and memorization issues of existing LLMs. In evaluations, SoCureLLM detected 76.47% of security bugs across three vulnerable SoCs, outperforming the state-of-the-art security verification methods. Furthermore, assessing three additional large-scale SoC designs against various threat models led to the formulation of 84 novel security policies, enriching the security policy database.</p></div></div></li><li class="talk-entry" data-photo-src="assets/conference_photos/poster_presentation_2023.jpg" data-photo-alt="Dipayan Saha standing beside the poster &quot;Quantitative Assessment of Power Side-channel Vulnerability at Pre-silicon Stages&quot; at Florida Semiconductor Week 2023" data-photo-position="70% 28%"><div class="talk-text"><h3>Quantitative Assessment of Power Side-channel Vulnerability at Pre-silicon Stages</h3><p class="talk-event">Florida Semiconductor Week</p><p class="talk-meta">2023</p><p class="talk-people">With M. K. Bepary, Sukanta Dey, Fahim Rahman, Farimah Farahmandi, Mark Tehranipoor</p></div></li></ul></section>
+<section class="card service-card talk-card" id="training-modules-section" aria-labelledby="training-modules-heading"><h2 id="training-modules-heading">Training Modules</h2><ul class="talk-list"><li class="talk-entry"><div class="talk-text"><h3><a href="https://nanohub.org/resources/41887" target="_blank" rel="noopener noreferrer">Hardware Bug Detection using Large Language Model</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center</p><p class="talk-meta">nanoHUB &middot; August 2025</p><p class="talk-people">With Mark Tehranipoor</p><div class="talk-abstract" hidden><p>The primary objective of this lab module is to demonstrate how large language models (LLMs) can be leveraged to detect hardware vulnerabilities at the register-transfer level (RTL). Modern systems-on-chip (SoCs) comprise various interconnected hardware blocks, each of which may harbor hidden flaws. By using LLMs, researchers and engineers can systematically identify critical weaknesses (such as deadlocks, unreachable states, etc.) while minimizing manual effort. The goal is to accelerate, automate and improve the security verification process for next-generation hardware designs.</p><p>This lab module demonstrated how LLMs, through the SecRT-LLM framework, can be effectively used to automate the detection of security vulnerabilities in FSM-based hardware designs. By combining in-context learning, prompting strategies, and fidelity checking, SecRT-LLM enables precise identification of design flaws such as Hamming distance violations, deadlocks, unreachable states, and duplicate encodings directly from Verilog code. The case study showcased a step-by-step prompting pipeline that guided the model to extract transitions, compute Hamming distances, and evaluate rule violations, highlighting the model's ability to perform structured reasoning over hardware semantics. The GUI-based experiment allowed learners to interactively test different vulnerabilities and LLM backends, fostering an understanding of both the strengths and current limitations of LLMs in RTL security analysis. Overall, this module illustrated the growing potential of LLM-powered tools in augmenting traditional hardware verification workflows, offering a scalable and intelligent alternative for secure system design.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://nanohub.org/resources/42977" target="_blank" rel="noopener noreferrer">Case Study Demo: State Transition Vulnerabilities using SecRT-LLM</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center</p><p class="talk-meta">nanoHUB &middot; August 2025</p><p class="talk-people">With Mark Tehranipoor</p></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://nanohub.org/resources/41886" target="_blank" rel="noopener noreferrer">Security Question-Answering Framework through Retrieval Augmented Generation</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center</p><p class="talk-meta">nanoHUB &middot; August 2025</p><p class="talk-people">With Mark Tehranipoor</p><div class="talk-abstract" hidden><p>This module demonstrates that combining domain-specific retrieval with generative language models offers a practical and powerful solution for building intelligent assistants in hardware security. By leveraging a curated hardware security knowledge base and integrating web-based retrieval, the chatbot delivers high-fidelity responses grounded in authoritative sources. This approach not only reduces hallucination but also enables the system to remain up-to-date with the rapidly evolving security landscape—without the need for costly model retraining. In security-sensitive domains such as SoC design and verification, where accuracy and trust are paramount, RAG-based systems offer a scalable, explainable, and technically sound solution. As hardware becomes more complex and the threat surface expands, tools like this chatbot can empower engineers, educators, and researchers to make more informed and secure design decisions.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://nanohub.org/resources/42975" target="_blank" rel="noopener noreferrer">Demo: Security Question-Answering Framework through Retrieval Augmented Generation</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center</p><p class="talk-meta">nanoHUB &middot; August 2025</p><p class="talk-people">With Mark Tehranipoor</p></div></li></ul></section></div>
+</section>
+<section class="page" data-route="/services" data-description="Dipayan Saha&#x27;s mentoring, journal and conference reviewing, judging, volunteering, conference organization, and professional memberships." id="services"><div class="page-heading"><h1 class="sr-only">Services</h1></div>
+<nav aria-label="Services page sections" class="experience-jumps"><button data-scroll-to="mentorship-section" type="button">Mentoring <span aria-hidden="true">↓</span></button><button data-scroll-to="journal-review-section" type="button">Journal reviewing <span aria-hidden="true">↓</span></button><button data-scroll-to="conference-review-section" type="button">Conference reviewing <span aria-hidden="true">↓</span></button><button data-scroll-to="judging-section" type="button">Judging <span aria-hidden="true">↓</span></button><button data-scroll-to="volunteering-section" type="button">Volunteering <span aria-hidden="true">↓</span></button><button data-scroll-to="membership-section" type="button">Memberships <span aria-hidden="true">↓</span></button></nav>
+<div class="grid"><section class="card service-card" id="mentorship-section" aria-labelledby="mentorship-heading"><h2 id="mentorship-heading">Mentoring</h2><ul class="service-records"><li class="service-record"><span class="service-date">Undergraduate</span><div><h3>Gabriel A. Hernandez</h3><p class="mentee-now">Now with Procter &amp; Gamble</p><p>Mentored the development of a data extraction pipeline for a hardware security project.</p></div></li><li class="service-record"><span class="service-date">M.Sc.</span><div><h3>Pavan Sai Nalluri</h3><p class="mentee-now">Now with Adobe</p><p>Supervised frontend development for a security-aware chatbot.</p></div></li><li class="service-record"><span class="service-date">M.Sc.</span><div><h3>Saibatapa Sen</h3><p class="mentee-now">Now with Google</p><p>Mentored security property annotation.</p></div></li><li class="service-record"><span class="service-date">Ph.D.</span><div><h3>Khan Thamid Hasan</h3><p>Mentored the development of an LLM-driven testbench generation framework.</p></div></li><li class="service-record"><span class="service-date">Ph.D.</span><div><h3>Md. Ajoad Hasan</h3><p>Mentored LLM-driven security asset identification.</p></div></li><li class="service-record"><span class="service-date">Ph.D.</span><div><h3>Rasin Mohammed Ihtemam</h3><p>Mentored LLM-guided RTL generation.</p></div></li><li class="service-record"><span class="service-date">Ph.D.</span><div><h3>Shahriar Ahmed</h3><p>Mentored AI for security formal verification.</p></div></li></ul></section><section class="card service-card" id="journal-review-section" aria-labelledby="journal-review-heading"><h2 id="journal-review-heading">Journal reviewing</h2><p class="service-section-note">34 journal manuscript reviews</p><div aria-label="Journal review record" class="table-scroll" role="region" tabindex="0"><table class="table review-record-table"><thead><tr><th scope="col">Journal</th><th scope="col">Publisher</th><th scope="col">Impact factor</th></tr></thead><tbody><tr><th scope="row">Information Fusion</th><td>Elsevier</td><td class="review-count">15.5</td></tr><tr><th scope="row">Computers &amp; Security</th><td>Elsevier</td><td class="review-count">5.4</td></tr><tr><th scope="row">AI</th><td>MDPI</td><td class="review-count">5.0</td></tr><tr><th scope="row">Computers</th><td>MDPI</td><td class="review-count">4.2</td></tr><tr><th scope="row">Scientific Reports</th><td>Nature Portfolio</td><td class="review-count">3.9</td></tr><tr><th scope="row">Sensors</th><td>MDPI</td><td class="review-count">3.5</td></tr><tr><th scope="row">Electronics</th><td>MDPI</td><td class="review-count">2.9</td></tr><tr><th scope="row">International Journal of Data Science and Analytics</th><td>Springer Nature</td><td class="review-count">2.8</td></tr><tr><th scope="row">The Journal of Supercomputing</th><td>Springer Nature</td><td class="review-count">2.7</td></tr><tr><th scope="row">Integration</th><td>Elsevier</td><td class="review-count">2.5</td></tr><tr><th scope="row">Applied Sciences</th><td>MDPI</td><td class="review-count">2.5</td></tr><tr><th scope="row">Chemical Papers</th><td>Springer</td><td class="review-count">2.5</td></tr><tr><th scope="row">Natural Language Processing Journal</th><td>Elsevier</td><td class="review-count">2.3</td></tr><tr><th scope="row">Cryptography</th><td>MDPI</td><td class="review-count">2.1</td></tr><tr><th scope="row">Journal of Computer Virology and Hacking Techniques</th><td>Springer</td><td class="review-count">1.9</td></tr><tr><th scope="row">Electrical Engineering</th><td>Springer Nature</td><td class="review-count">1.9</td></tr><tr><th scope="row">Computation</th><td>MDPI</td><td class="review-count">1.9</td></tr><tr><th scope="row">Journal of Cybersecurity and Privacy</th><td>MDPI</td><td class="review-count">CiteScore 9.1</td></tr><tr><th scope="row">AI and Ethics</th><td>Springer Nature</td><td class="review-count">&mdash;</td></tr></tbody></table></div></section><section class="card service-card" id="conference-review-section" aria-labelledby="conference-review-heading"><h2 id="conference-review-heading">Conference reviewing</h2><ul class="service-records"><li class="service-record"><span class="service-date">2025</span><div><h3>38th International Conference on VLSI Design (VLSID)</h3><p>1 technical manuscript review.</p></div></li></ul></section><section class="card service-card" id="judging-section" aria-labelledby="judging-heading"><h2 id="judging-heading">Judging</h2><ul class="service-records"><li class="service-record"><span class="service-date">2025</span><div><h3>Gator Hacks: Final Competitions</h3><p>Organized by UFIT.</p></div></li><li class="service-record"><span class="service-date">2025</span><div><h3>Gator Tank: Final Competitions</h3><p>Organized by UFIT.</p></div></li><li class="service-record"><span class="service-date">2025</span><div><h3>Gator Hacks: Preliminary Competitions</h3><p>Organized by UFIT.</p></div></li><li class="service-record"><span class="service-date">2025</span><div><h3>Cancer &amp; Mental Health Awareness Design-A-Thon</h3><p>Organized by IEEE EMBS, University of Florida.</p></div></li><li class="service-record"><span class="service-date">2025</span><div><h3>ECE Graduating Ph.D. Research Presentation Competition</h3><p>Organized by FAMU-FSU College of Engineering.</p></div></li></ul></section><section class="card service-card" id="volunteering-section" aria-labelledby="volunteering-heading"><h2 id="volunteering-heading">Volunteering &amp; conference organization</h2><ul class="service-records"><li class="service-record"><span class="service-date">2026</span><div><h3>IEEE Region 3 Young Professionals</h3><p>Volunteer.</p></div></li><li class="service-record"><span class="service-date">2020</span><div><h3>IEEE Region 10 Symposium (TENSYMP)</h3><p>Conference Secretary.</p></div></li><li class="service-record"><span class="service-date">2020</span><div><h3>IEEE Signal Processing Society Bangladesh Chapter</h3><p>Membership Development Coordinator.</p></div></li><li class="service-record"><span class="service-date">2019</span><div><h3>IEEE SPICSCON</h3><p>Technical Session Management Team.</p></div></li><li class="service-record"><span class="service-date">2015 &ndash; 2020</span><div><h3>IEEE Bangladesh Section</h3><p>Volunteer.</p></div></li></ul></section><section class="card service-card" id="membership-section" aria-labelledby="membership-heading"><h2 id="membership-heading">Professional memberships</h2><ul class="service-records"><li class="service-record"><span class="service-date">2024 &ndash; present</span><div><h3>IEEE</h3><p>Professional member, Institute of Electrical and Electronics Engineers.</p></div></li><li class="service-record"><span class="service-date">2023 &ndash; present</span><div><h3>ACM</h3><p>Professional member, Association for Computing Machinery.</p></div></li><li class="service-record"><span class="service-date">2023 &ndash; present</span><div><h3>IACR</h3><p>Regular member, International Association for Cryptologic Research.</p></div></li><li class="service-record"><span class="service-date">2020 &ndash; present</span><div><h3>IEEE SIGHT</h3><p>Member, Special Interest Group on Humanitarian Technology.</p></div></li><li class="service-record"><span class="service-date">2021, 2024, 2026</span><div><h3>IEEE Computer Society</h3><p>Membership listed for these years.</p></div></li><li class="service-record"><span class="service-date">2019, 2024, 2026</span><div><h3>IEEE Young Professionals</h3><p>Participation listed for these years.</p></div></li><li class="service-record"><span class="service-date">2016, 2018 &ndash; 2021</span><div><h3>IEEE student membership</h3><p>Student member.</p></div></li></ul></section></div></section>
+<section class="page" data-route="/awards" data-description="Dipayan Saha&#x27;s awards, travel grants, academic honors, and media coverage of his research." id="awards">
+<div class="page-heading"><h1 class="sr-only">Media &amp; Awards</h1></div>
+<nav aria-label="Media and Awards page sections" class="experience-jumps"><button data-scroll-to="media-section" type="button">Media coverage <span aria-hidden="true">↓</span></button><button data-scroll-to="awards-section" type="button">Awards <span aria-hidden="true">↓</span></button><button data-scroll-to="honors-section" type="button">Academic honors <span aria-hidden="true">↓</span></button></nav>
+<div class="grid awards-media-grid"><section class="card service-card" id="media-section" aria-labelledby="media-heading"><h2 id="media-heading">Media coverage</h2><p class="service-section-note">Research featured in <em>Semiconductor Engineering</em>.</p>
+<ul>
+<li><a href="https://semiengineering.com/hw-security-multi-agent-ai-assistant-leveraging-llms-to-automate-key-stages-of-soc-security-verification-u-of-florida/" rel="noreferrer" target="_blank">Multi‑Agent HW Security Assistant</a></li>
+<li><a href="https://semiengineering.com/llm-based-agentic-framework-automating-hw-security-threat-modeling-and-test-plan-generation-u-of-florida/" rel="noreferrer" target="_blank">Threat Modeling &amp; Test Plans</a></li>
+<li><a href="https://semiengineering.com/an-llm-approach-for-large-scale-soc-security-verification-and-policy-generation-u-of-florida" rel="noreferrer" target="_blank">Large‑Scale SoC Verification</a></li>
+<li><a href="https://semiengineering.com/tools-needed-to-track-catalog-hardware-vulnerabilities" rel="noreferrer" target="_blank">Tracking HW Vulnerabilities</a></li>
+<li><a href="https://semiengineering.com/secure-physical-design-roadmap-enabling-end-to-end-trustworthy-ic-design-flow" rel="noreferrer" target="_blank">Secure Physical Design Roadmap</a></li>
+<li><a href="https://semiengineering.com/fics-research-institute-detailed-assessment-of-the-pqc-candidates-to-power-side-channel-attacks/" rel="noreferrer" target="_blank">PQC Side‑Channel Assessment</a></li>
+</ul></section></div>
+<section class="award-moments" id="award-moments" aria-label="Award moments">
+  <figure class="award-moment">
+    <img src="assets/slideshow/host_competition_winning.jpg" alt="Group photograph from the HOST Microelectronics Security Challenge award celebration" width="1400" height="350">
+    <figcaption class="award-moment-caption"><span class="award-moment-year">2022</span><h2>HOST Microelectronics Security Challenge</h2><p>Winner, IP Security Track</p></figcaption>
+  </figure>
+</section>
+<div class="grid"><section class="card service-card" id="awards-section" aria-labelledby="awards-heading"><h2 id="awards-heading">Awards &amp; travel grants</h2><ul class="service-records"><li class="service-record"><span class="service-date">2022 &ndash; 2025</span><div><h3>NSF travel grants</h3><p>Travel support from the National Science Foundation in 2022, 2023, 2024, and 2025.</p></div></li><li class="service-record"><span class="service-date">2022</span><div><h3>HOST Microelectronics Security Challenge</h3><p>Winner, IP Security Track.</p></div></li><li class="service-record"><span class="service-date">2019</span><div><h3>Best Paper Award</h3><p>IEEE International Conference on Signal Processing, Information, Communication and Systems (SPICSCON).</p></div></li><li class="service-record"><span class="service-date">2019</span><div><h3>IEEE Region 10 student travel grant</h3><p>Industry Relations Committee Student Travel Fund (IRC-STF).</p></div></li></ul></section><section class="card service-card" id="honors-section" aria-labelledby="honors-heading"><h2 id="honors-heading">Academic honors</h2><ul class="service-records"><li class="service-record"><span class="service-date">2015 &ndash; 2016</span><div><h3>University Dean’s List</h3><p>Academic excellence at Level 1 and Level 2.</p></div></li><li class="service-record"><span class="service-date">2011 &ndash; 2018</span><div><h3>Government merit scholarships: HSC &amp; SSC</h3><p>Government of Bangladesh scholarships for examination excellence.</p></div></li><li class="service-record"><span class="service-date">2006 &ndash; 2011</span><div><h3>Government merit scholarships: Primary &amp; Junior</h3><p>Government of Bangladesh scholarships for examination excellence.</p></div></li></ul></section></div>
+</section>
+<section class="page" data-route="/contact" data-description="Contact Dipayan Saha about AI, hardware security, research, and collaboration. Find his email, professional profiles, and contact form." id="contact">
+<div class="page-heading"><h1 class="sr-only">Get in touch</h1></div>
+<div class="grid">
+<article class="card contact-message-card" aria-labelledby="contact-message-heading">
+  <h2 id="contact-message-heading">Send a message</h2>
+  <form class="contact-form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" accept-charset="UTF-8">
+    <input type="hidden" name="access_key" value="">
+    <input type="hidden" name="subject" value="New message from Dipayan Saha's portfolio">
+    <input type="hidden" name="from_name" value="Dipayan Saha Portfolio">
+    <div class="contact-honeypot" aria-hidden="true"><label for="contact-website">Leave this field empty</label><input id="contact-website" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off"></div>
+    <div class="contact-fields">
+      <div class="contact-field"><label for="contact-name">Your name</label><input id="contact-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+      <div class="contact-field"><label for="contact-email">Your email</label><input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+    </div>
+    <div class="contact-field"><label for="contact-message">Message</label><textarea id="contact-message" name="message" rows="7" maxlength="8000" placeholder="What would you like to discuss?" required></textarea></div>
+    <div class="contact-captcha-field"><div id="contact-captcha" tabindex="-1" aria-describedby="contact-captcha-status"></div><p id="contact-captcha-status" role="status">Loading security check. If it does not appear, reload or email me directly.</p></div>
+    <div class="contact-form-footer"><button class="btn" type="submit" disabled>Send message <span aria-hidden="true">&#8599;</span></button><p class="contact-delivery-note">Delivered through <a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms</a>.</p></div>
+    <p id="contact-status" class="contact-status" role="status" aria-live="polite" aria-atomic="true">The message form is temporarily unavailable. Please email me directly below.</p>
+    <noscript><p>Please enable JavaScript to use the form, or email <a href="mailto:dipayansahabd@gmail.com">dipayansahabd@gmail.com</a>.</p></noscript>
+  </form>
+</article>
 
-    <!-- Contact -->
-    <section id="contact" class="page" data-route="/contact">
-      <h2>Get in touch</h2>
-      <div class="grid">
-        <div class="card" style="grid-column: span 6">
-          <h3>Email</h3>
-          <p><a href="mailto:dsaha@ufl.edu">dsaha@ufl.edu</a></p>
-          <h3>Profiles</h3>
-          <p>
-            <a target="_blank" rel="noreferrer" href="http://www.linkedin.com/in/dipayan-saha-311708127">LinkedIn</a> •
-            <a target="_blank" rel="noreferrer" href="https://github.com/sahadipayan">GitHub</a> •
-            <a target="_blank" rel="noreferrer" href="https://scholar.google.com/citations?user=SGJ0kqgAAAAJ&hl=en">Google Scholar</a>
-          </p>
-        </div>
-        <div class="card" style="grid-column: span 6">
-          <h3>Current Focus</h3>
-          <p>Agentic LLM pipelines for SoC security verification; robust evaluation; industrialization of research (Caspia Technologies — Senior R&D Engineer, offer accepted).</p>
-        </div>
-      </div>
-    </section>
-
-    
-      <!-- Reviews -->
-    <section id="reviews" class="page" data-route="/reviews">
-      <h2>Review Activities</h2>
-      <p class="muted">A snapshot of my judging and peer‑review service.</p>
-
-      <div class="card" style="margin-bottom:16px">
-        <h3>Hackathons — Judge</h3>
-        <ul>
-          <li><b>IEEE EMBS Design‑a‑thon</b> — Judge (2025). <span class="badge">IEEE EMBS</span></li>
-          <li><b>Gator Hack IV</b> — Judge (2025). <span class="badge">UF</span></li>
-        </ul>
-      </div>
-
-      <div class="card">
-        <h3>Academic Reviewing — Journals</h3>
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Journal</th><th>Role</th><th>Publisher</th><th>Impact Factor</th><th>CiteScore</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>Scientific Reports</td><td>Independent Reviewer (2 papers)</td><td>Nature Portfolio</td><td>—</td><td>—</td>
-            </tr>
-            <tr>
-              <td>The Journal of Supercomputing</td><td>Independent Reviewer</td><td>Springer</td><td>—</td><td>—</td>
-            </tr>
-            <tr>
-              <td>Electrical Engineering</td><td>Independent Reviewer</td><td>Springer Nature</td><td>—</td><td>—</td>
-            </tr>
-            <tr>
-              <td>AI</td><td>Independent Reviewer</td><td>Multidisciplinary Digital Publishing Institute</td><td>—</td><td>—</td>
-            </tr>
-            <tr>
-              <td>Electronics</td><td>Independent Reviewer</td><td>Multidisciplinary Digital Publishing Institute</td><td>—</td><td>—</td>
-            </tr>
-            <tr>
-              <td>Computers</td><td>Independent Reviewer</td><td>Multidisciplinary Digital Publishing Institute</td><td>—</td><td>—</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="card" style="margin-top:16px">
-        <h3>Academic Reviewing — Conferences</h3>
-        <table class="table">
-          <thead>
-            <tr>
-              <th>Venue</th><th>Role</th><th>Area</th><th>CORE Rank / H5</th><th>Year(s)</th><th>Notes</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>VLSID</td><td>Independent Reviewer</td><td>VLSI, Design, EDA</td><td>—</td><td>2025</td><td>38th International Conference on VLSI Design.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-  // --- Hash-based SPA router (GitHub Pages friendly: no 404s on refresh) ---
-  function getPath(){
-    const h = location.hash.slice(1); // e.g., #/projects -> /projects
-    return h ? h : '/';
-  }
-  function showRoute(path){
-    // Show the right page
-    document.querySelectorAll('.page').forEach(sec=>sec.classList.remove('active'));
-    const target = document.querySelector(`.page[data-route="${path}"]`) || document.querySelector('.page[data-route="/"]');
-    if(target){ target.classList.add('active'); window.scrollTo({top:0, behavior:'instant'}); }
-    // Highlight active nav
-    document.querySelectorAll('.navlink').forEach(a=>{
-      a.classList.toggle('active', a.getAttribute('href') === `#${path}`);
-    });
-  }
-  // Attach nav listeners (hash navigation)
-  document.querySelectorAll('.navlink').forEach(a=>{
-    a.addEventListener('click', e=>{
-      const href = a.getAttribute('href');
-      if(href && href.startsWith('#/')){ e.preventDefault(); location.hash = href; }
-    });
-  });
-  // React to hash changes & initial render
-  window.addEventListener('hashchange', ()=> showRoute(getPath()));
-  showRoute(getPath());
-
-  // --- News ticker (edit items here) ---
-  const newsItems = [
-    '🎓 Successfully defended PhD (Sep 18, 2025).',
-    '🧪 Two papers at IEEE VTS 2025: ThreatLens & BugWhisperer.',
-    '📘 HOST 2025: SoCureLLM accepted for publication.',
-    '🧑‍🏫 MEST Webinar talk: The Agentic Age (Sep 10, 2025).',
-    '📌 DAC 2025 poster accepted: SVA Syntax Correction with Knowledge Distillation.',
-  ];
-  const track = document.getElementById('tickerTrack');
-  function renderTicker(items){
-    if(!track) return;
-    const ul = arr => '<ul class="ticker-list">' + arr.map(x=>`<li>${x}</li>`).join('') + '</ul>';
-    track.innerHTML = ul(items) + ul(items);
-    const duration = Math.max(20, items.length * 4);
-    track.style.setProperty('--ticker-duration', duration + 's');
-  }
-  renderTicker(newsItems);
-</script>
+<div class="card" style="grid-column: span 6">
+<h3>Email</h3>
+<p><a href="mailto:dipayansahabd@gmail.com">dipayansahabd@gmail.com</a></p>
+<h3>Profiles</h3>
+<p>
+<a href="https://www.linkedin.com/in/dipayan-saha-311708127" rel="noreferrer" target="_blank">LinkedIn</a> •
+            <a href="https://github.com/sahadipayan" rel="noreferrer" target="_blank">GitHub</a> •
+            <a href="https://scholar.google.com/citations?user=SGJ0kqgAAAAJ&amp;hl=en" rel="noreferrer" target="_blank">Google Scholar</a>
+</p>
+</div>
+<div class="card" style="grid-column: span 6">
+<h3>Current Focus</h3>
+<p>Senior R&amp;D Engineer at <a href="https://caspiatechnologies.com/" target="_blank" rel="noopener noreferrer">Caspia Technologies</a>, November 2025 &ndash; present.</p>
+<p>Agentic LLM pipelines for SoC security verification; robust evaluation; industrialization of research.</p>
+</div>
+</div>
+</section>
+<footer class="site-footer" aria-label="Site footer">
+  <svg class="footer-divider" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M-4 8 C420 52 960 56 1444 52" fill="none" stroke="currentColor" stroke-width="3" vector-effect="non-scaling-stroke"/></svg>
+  <div class="footer-identity">
+    <div>
+      <p class="footer-copyright">&copy; <span id="copyright-year">2026</span> Dipayan Saha</p>
+      <a class="footer-email" href="mailto:dipayansahabd@gmail.com">dipayansahabd@gmail.com</a>
+    </div>
+    <nav class="footer-socials" aria-label="Professional profiles">
+      <a href="https://www.linkedin.com/in/dipayan-saha-311708127" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (opens in a new tab)"><span class="footer-linkedin" aria-hidden="true">in</span></a>
+      <a href="https://github.com/sahadipayan" target="_blank" rel="noopener noreferrer" aria-label="GitHub (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .75a11.25 11.25 0 0 0-3.56 21.92c.56.1.77-.24.77-.54v-2.09c-3.13.68-3.79-1.33-3.79-1.33-.51-1.3-1.25-1.65-1.25-1.65-1.02-.7.08-.68.08-.68 1.13.08 1.73 1.16 1.73 1.16 1 1.72 2.63 1.22 3.27.93.1-.73.39-1.22.71-1.5-2.5-.28-5.13-1.25-5.13-5.56 0-1.23.44-2.23 1.16-3.02-.12-.28-.5-1.43.11-2.98 0 0 .95-.3 3.1 1.15a10.8 10.8 0 0 1 5.64 0c2.15-1.45 3.1-1.15 3.1-1.15.61 1.55.23 2.7.11 2.98.72.79 1.16 1.79 1.16 3.02 0 4.32-2.64 5.28-5.15 5.56.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.77.54A11.25 11.25 0 0 0 12 .75Z"/></svg></a>
+      <a href="https://scholar.google.com/citations?user=SGJ0kqgAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar (opens in a new tab)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 8 10-5 10 5-10 5L2 8Z"/><path d="M6 10v7c4 3 8 3 12 0v-7M22 8v8"/><path d="M21 17h2"/></svg></a>
+    </nav>
+  </div>
+  <nav class="footer-pages" aria-label="Footer navigation">
+    <a class="footer-page-link" href="#/education">Education</a>
+    <a class="footer-page-link" href="#/experience">Experience</a>
+    <a class="footer-page-link" href="#/projects">Research</a>
+    <a class="footer-page-link" href="#/publications">Publications</a>
+    <a class="footer-page-link" href="#/talks">Talks &amp; Presentations</a>
+    <a class="footer-page-link" href="#/services">Services</a>
+    <a class="footer-page-link" href="#/awards">Media &amp; Awards</a>
+    <a class="footer-page-link" href="#/contact">Contact</a>
+  </nav>
+</footer>
+</main>
+</div>
+<noscript><style>.publication-filters{display:none}.page{display:block!important;min-height:0;margin-bottom:48px}.primary-nav{display:none}</style></noscript>
 </body>
 </html>
