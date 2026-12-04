@@ -69,6 +69,8 @@ Edit `index.html`, `styles.css`, `content.js`, or `script.js`, then run `python 
 and refresh the browser. The build uses Python's standard library; no packages
 need to be installed.
 
+Run `python build.py` before every commit. It tags the `styles.css`, `content.js` and `script.js` links in `index.html` with a short content hash (`?v=…`), so visitors' browsers download changed files right away instead of reusing an old cached copy.
+
 ## GitHub Pages
 
 The source files in the repository root remain ready for GitHub Pages. Publish
