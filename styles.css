@@ -938,26 +938,6 @@ body.site-theme{--brand:#2f6e82;--muted:#526a76}
 @media print{.site-theme #home .landing-hero .hero-statement{color:black;font-size:28pt}.hero-statement svg{stroke:#237d6e}}
 
 /* AI and hardware feed each other; a pen edit then makes the hardware secure in both directions. */
-.hero-loop{display:flex;align-items:center;gap:24px;margin:76px 0 0;font-family:'Kalam','Segoe Print','Bradley Hand','Chalkboard SE',cursive;color:#1d3d4b}
-.hero-loop .loop-phrase{margin:0;padding-top:1.1em;font-size:clamp(26px,2.2vw,33px);line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
-.hero-loop .hand-strike{position:relative;display:inline-block}
-.hero-loop svg{overflow:visible;fill:none;stroke:#237d6e;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
-.hero-loop .hand-strike svg{position:absolute;left:-4%;top:50%;width:108%;height:.3em}
-.hero-loop .hand-insert{position:absolute;left:50%;bottom:92%;transform:translateX(-50%) rotate(-3deg);font-size:.76em;font-weight:700;color:#237d6e;white-space:nowrap}
-.hero-loop .loop-arrows{flex:none;width:clamp(70px,5.8vw,86px);height:auto;margin-top:1em}
-@media(prefers-reduced-motion:no-preference){
-.hero-loop .loop-phrase{animation:loop-appear .5s ease 1.8s both}
-.hero-loop path{stroke-dasharray:1;stroke-dashoffset:1;animation:pen-draw .7s ease-in-out 2.4s both}
-.hero-loop .loop-head{animation-duration:.2s;animation-delay:3.1s}
-.hero-loop .loop-arc.loop-return{animation-delay:3.35s}
-.hero-loop .loop-head.loop-return{animation-delay:4.05s}
-.hero-loop .hand-strike path{animation-duration:.35s;animation-delay:4.5s}
-.hero-loop .hand-insert{animation:hand-write .8s steps(12,end) 4.9s both}}
-@keyframes pen-draw{from{stroke-dashoffset:1;opacity:0}1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
-@keyframes loop-appear{from{opacity:0}}
-@keyframes hand-write{from{clip-path:inset(-.4em 100% -.4em -.2em)}to{clip-path:inset(-.4em -.2em -.4em -.2em)}}
-@media(max-width:700px){.hero-loop{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:18px;margin-top:46px}.hero-loop .loop-phrase{grid-column:1;font-size:clamp(24px,6.6vw,32px)}.hero-loop .loop-arrows{grid-column:2;grid-row:1/3;width:84px;margin:1em -10px 0;transform:rotate(90deg)}.hero-loop .hand-insert{left:0;transform:rotate(-3deg)}}
-@media print{.hero-loop{color:black}}
 
 /* Keep the opening focused on the statement; actions sit at the image corner. */
 .site-theme #home .landing-hero>.hero-links{position:absolute;z-index:4;left:64px;bottom:26px;margin:0;display:flex;flex-wrap:wrap;gap:12px}
@@ -1113,8 +1093,7 @@ body.site-theme{--brand:#2f6e82;--muted:#526a76}
 .site-theme .landing-news .news-links{margin-top:0}
 @media print{.news-clone{display:none}}
 /* Kalam has tall line metrics; hug the glyphs so hand-drawn marks land on the words. */
-.hero-statement .hand-underline,.hero-loop .hand-strike{line-height:1.1}
-.hero-loop .hand-strike svg{top:30%}
+.hero-statement .hand-underline{line-height:1.1}
 @media(max-width:600px){.site-theme .review-record-table{min-width:0;font-size:14px}.site-theme .review-record-table :is(th,td){padding-left:8px;padding-right:8px}.site-theme .review-record-table :is(thead th:last-child,.review-count){width:5.8em}}
 
 /* Research overview illustration (inline SVG with publication links) */
@@ -1148,3 +1127,15 @@ body.site-theme{--brand:#2f6e82;--muted:#526a76}
 .direction-paper-name{font-weight:700}
 .direction-paper-venue{font-size:13px;opacity:.8}
 @media (max-width:860px){.direction-entry{grid-template-columns:1fr;padding:32px 0 32px 18px}.direction-heading{grid-row:auto}.direction-entry:before{top:36px;height:44px}.direction-part p{font-size:1.0625rem}}
+
+/* Homepage research questions: one at a time, twinkling in the space below the statement */
+.hero-questions{position:relative;height:196px;margin:70px 0 0;pointer-events:none;font-family:'Kalam','Segoe Print','Bradley Hand','Chalkboard SE',cursive;color:#1d4f5c}
+.hero-question{position:absolute;max-width:310px;margin:0;font-size:clamp(19px,1.5vw,22px);font-weight:700;line-height:1.3;letter-spacing:-.01em;opacity:0;transform:scale(.92);filter:blur(2px);transition:opacity 1s ease,transform 1.4s ease,filter 1s ease;text-shadow:0 0 12px rgba(249,247,242,.95),0 0 4px rgba(249,247,242,.95)}
+.hero-question.is-visible{opacity:1;transform:none;filter:none}
+.hero-question-star{position:absolute;left:-24px;top:-8px;font-size:18px;color:#d9a441}
+@media(prefers-reduced-motion:no-preference){.hero-question-star{animation:hero-twinkle 1.6s ease-in-out infinite}}
+@keyframes hero-twinkle{0%,100%{opacity:.35;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+@media(prefers-reduced-motion:reduce){.hero-question{transition:none}}
+@media(max-width:1100px){.hero-questions{height:230px;margin-top:46px}.hero-question{max-width:280px}}
+@media(max-width:700px){.hero-questions{height:200px;margin:22px 0 0 22px}.hero-question{max-width:calc(100% - 8px);font-size:19px}}
+@media print{.hero-questions{display:none}}

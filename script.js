@@ -850,6 +850,51 @@ const sectionRoutes = new Map([['/about', '#home-about']]);
 // Former pages whose content moved, so old links still land in the right place.
 const routeAliases = new Map([['/achievements', '/awards'], ['/reviews', '/services']]);
 
+
+// Homepage research questions: one at a time, in a new spot each time, away from the slideshow side.
+(function heroQuestions() {
+  const stage = document.querySelector('#hero-questions');
+  const questions = content.heroQuestions || [];
+  if (!stage || !questions.length) return;
+  const list = document.querySelector('#hero-questions-list');
+  if (list) list.replaceChildren(...questions.map(text => element('li', '', text)));
+  const wide = [[0, 2], [46, 8], [16, 40], [52, 50], [2, 74], [34, 80]];
+  const narrow = [[0, 4], [8, 38], [0, 70]];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const home = document.querySelector('#home');
+  let index = 0, lastSlot = -1, timer = null;
+  function slots() { return window.matchMedia('(max-width: 700px)').matches ? narrow : wide; }
+  function show(text, animate) {
+    const places = slots();
+    let slot;
+    do { slot = Math.floor(Math.random() * places.length); } while (places.length > 1 && slot === lastSlot);
+    lastSlot = slot;
+    const node = element('p', 'hero-question');
+    node.style.left = `${places[slot][0]}%`;
+    node.style.top = `${places[slot][1]}%`;
+    node.append(element('span', 'hero-question-star', '\u2726'), document.createTextNode(text));
+    stage.replaceChildren(...[...stage.children].filter(child => child.classList.contains('is-leaving')), node);
+    if (!animate) { node.classList.add('is-visible'); return; }
+    requestAnimationFrame(() => requestAnimationFrame(() => node.classList.add('is-visible')));
+    setTimeout(() => { node.classList.remove('is-visible'); node.classList.add('is-leaving'); }, 2600);
+    setTimeout(() => node.remove(), 3800);
+  }
+  function tick() {
+    if (document.hidden || home.hidden || !home.classList.contains('active')) return;
+    show(questions[index % questions.length], true);
+    index += 1;
+  }
+  function start() {
+    clearInterval(timer);
+    stage.replaceChildren();
+    if (reduce.matches) { show(questions[0], false); return; }
+    tick();
+    timer = setInterval(tick, 3000);
+  }
+  reduce.addEventListener('change', start);
+  start();
+})();
+
 const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 // Ph.D. photos crossfade beside the doctoral heading; reduced motion keeps the first photo.

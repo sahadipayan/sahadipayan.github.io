@@ -798,6 +798,17 @@ const portfolioContent = {
       ]
     }
   ],
+  // Homepage questions: shown one at a time below the statement, each for about 3 seconds.
+  heroQuestions: [
+      "What if securing a chip took hours, not months?",
+      "Which signals in a chip are worth protecting?",
+      "Can AI catch a security bug before the chip is built?",
+      "Can AI write the security properties experts write by hand?",
+      "Can AI agents work together to verify a whole SoC?",
+      "Can we trust the hardware that AI writes?",
+      "Can a layout leak its secrets before it is fabricated?",
+      "Can post-quantum chips keep their secrets safe from side channels?"
+  ],
   // Research page: directions shown below the overview illustration, in the same order as the figure.
   // "links" turns the first mention of each name in "how" into a link (publication slug, or a full URL).
   researchDirections: [
