@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400..600&display=swap');
 
 :root{--bg:#f2f5f8;--paper:#fff;--ink:#253448;--muted:#68788a;--brand:#247e9a;--line:#e4ebf1;--soft:#f4f8fb;--sidebar:#172c43;--sans:Inter,'Segoe UI',Arial,sans-serif;--heading:Manrope,'Segoe UI',Arial,sans-serif}
 *{box-sizing:border-box}
@@ -916,7 +916,7 @@ body.site-theme{--brand:#2f6e82;--muted:#526a76}
 .site-theme #home .landing-hero .profile-copy{max-width:790px}
 .site-theme #home .landing-hero h1{font-size:clamp(23px,2.2vw,30px);font-weight:650;line-height:1.4;letter-spacing:-.035em;color:#28465a;margin-bottom:24px}
 .site-theme #home .hero-name-dot{color:#347a70}
-.site-theme #home .landing-hero .hero-statement{font-family:'Caveat','Segoe Print','Bradley Hand','Chalkboard SE',cursive;font-size:clamp(42px,4.35vw,64px);font-weight:400;line-height:1.65;letter-spacing:-.045em;color:#1d3d4b;max-width:none;margin:0 0 34px;text-wrap:pretty}
+.site-theme #home .landing-hero .hero-statement{font-family:'Kalam','Segoe Print','Bradley Hand','Chalkboard SE',cursive;font-size:clamp(42px,4.35vw,64px);font-weight:400;line-height:1.65;letter-spacing:-.045em;color:#1d3d4b;max-width:none;margin:0 0 34px;text-wrap:pretty}
 .hero-statement .statement-line{display:block}
 .hero-statement :is(.hand-underline,.hand-circle){position:relative;display:inline-block;isolation:isolate;white-space:nowrap;font-weight:inherit}
 .hero-statement .hand-underline{font-weight:700}
@@ -940,7 +940,7 @@ body.site-theme{--brand:#2f6e82;--muted:#526a76}
 @media print{.site-theme #home .landing-hero .hero-statement{color:black;font-size:28pt}.hero-statement svg{stroke:#237d6e}}
 
 /* AI and hardware feed each other; a pen edit then makes the hardware secure in both directions. */
-.hero-loop{display:flex;align-items:center;gap:24px;margin:76px 0 0;font-family:'Caveat','Segoe Print','Bradley Hand','Chalkboard SE',cursive;color:#1d3d4b}
+.hero-loop{display:flex;align-items:center;gap:24px;margin:76px 0 0;font-family:'Kalam','Segoe Print','Bradley Hand','Chalkboard SE',cursive;color:#1d3d4b}
 .hero-loop .loop-phrase{margin:0;padding-top:1.1em;font-size:clamp(26px,2.2vw,33px);line-height:1.2;letter-spacing:-.03em;white-space:nowrap}
 .hero-loop .hand-strike{position:relative;display:inline-block}
 .hero-loop svg{overflow:visible;fill:none;stroke:#237d6e;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
@@ -1114,3 +1114,7 @@ body.site-theme{--brand:#2f6e82;--muted:#526a76}
 .news-text{min-width:0}
 .site-theme .landing-news .news-links{margin-top:0}
 @media print{.news-clone{display:none}}
+/* Kalam has tall line metrics; hug the glyphs so hand-drawn marks land on the words. */
+.hero-statement .hand-underline,.hero-loop .hand-strike{line-height:1.1}
+.hero-loop .hand-strike svg{top:30%}
+@media(max-width:600px){.site-theme .review-record-table{min-width:0;font-size:14px}.site-theme .review-record-table :is(th,td){padding-left:8px;padding-right:8px}.site-theme .review-record-table :is(thead th:last-child,.review-count){width:5.8em}}
