@@ -447,37 +447,54 @@ function figure(item) {
   return node;
 }
 
-function projectEntry(project, compact = false) {
-  const article = element('article', compact ? 'research-entry compact' : 'research-entry');
-  const text = element('div', 'research-entry-copy');
-  text.append(element('p', 'research-meta', [project.area, project.publication || project.year].join(' · ')));
-  const heading = element(compact ? 'h3' : 'h2');
-  heading.append(link(project.title, `#/projects/${project.slug}`));
-  text.append(heading, element('p', '', project.summary));
-  if (project.themes?.length) text.append(researchThemes(project.themes));
-  const resources = compact ? element('div', 'project-links') : resourceLinks(project);
-  resources.prepend(link('Project overview →', `#/projects/${project.slug}`));
-  text.append(resources);
-  article.append(text);
-  if (project.figures.length) {
-    article.classList.add('has-thumbnail');
-    const thumbnail = link('', `#/projects/${project.slug}`, 'research-thumbnail');
-    thumbnail.setAttribute('aria-label', `View ${project.title}`);
-    const image = element('img');
-    image.src = project.figures[0].src;
-    image.alt = project.figures[0].alt;
-    image.loading = 'lazy';
-    thumbnail.append(image);
-    article.prepend(thumbnail);
+// Research directions: why each direction matters and how the publications address it.
+function linkedParagraph(text, links = {}) {
+  const paragraph = element('p');
+  const names = Object.keys(links).sort((first, second) => second.length - first.length);
+  if (!names.length) {
+    paragraph.textContent = text;
+    return paragraph;
   }
+  const pattern = new RegExp(names.map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g');
+  const used = new Set();
+  let offset = 0;
+  for (const match of text.matchAll(pattern)) {
+    if (used.has(match[0])) continue;
+    used.add(match[0]);
+    paragraph.append(document.createTextNode(text.slice(offset, match.index)));
+    const target = links[match[0]];
+    paragraph.append(link(match[0], target.startsWith('https://') ? target : `#/publications/${target}`, 'direction-link'));
+    offset = match.index + match[0].length;
+  }
+  paragraph.append(document.createTextNode(text.slice(offset)));
+  return paragraph;
+}
+
+function directionEntry(direction, index) {
+  const article = element('article', `direction-entry direction-${direction.theme}`);
+  article.id = `direction-${direction.id}`;
+  const heading = element('div', 'direction-heading');
+  heading.append(element('p', 'direction-number', `Direction ${index + 1}`), element('h2', '', direction.title));
+  const why = element('div', 'direction-part');
+  why.append(element('h3', '', 'Why it matters'), element('p', '', direction.why));
+  const how = element('div', 'direction-part');
+  how.append(element('h3', '', 'How we addressed it'), linkedParagraph(direction.how, direction.links));
+  const papers = element('ul', 'direction-papers');
+  papers.setAttribute('aria-label', `Publications for ${direction.title}`);
+  direction.papers.forEach(paper => {
+    const item = element('li');
+    const anchor = link('', `#/publications/${paper.slug}`, 'direction-paper');
+    anchor.append(element('span', 'direction-paper-name', paper.label), element('span', 'direction-paper-venue', paper.venue));
+    item.append(anchor);
+    papers.append(item);
+  });
+  article.append(heading, why, how, papers);
   return article;
 }
 
 const projectIndex = document.querySelector('#project-index');
-projectIndex.replaceChildren(...content.projects.flatMap((project, index) => [
-  ...(index && index % 2 === 0 ? [sectionDivider(index === 2 ? 'wave' : 'double')] : []),
-  projectEntry(project)
-]));
+projectIndex.className = 'research-directions';
+projectIndex.replaceChildren(...content.researchDirections.map(directionEntry));
 
 const main = document.querySelector('main');
 const footer = document.querySelector('.site-footer');

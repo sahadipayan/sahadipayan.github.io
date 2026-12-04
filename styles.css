@@ -1128,3 +1128,25 @@ body.site-theme{--brand:#2f6e82;--muted:#526a76}
 .research-overview .ro-link:hover text,.research-overview .ro-link:focus-visible text{text-decoration:underline;text-underline-offset:3px;opacity:.85}
 .research-overview .ro-link:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 @media (max-width:760px){.research-overview-svg{width:900px;max-width:none}}
+/* Research directions below the overview illustration */
+.research-directions{display:grid;gap:0;max-width:1080px}
+.direction-entry{--accent:#2f7385;--accent-soft:#e6f1f3;position:relative;display:grid;grid-template-columns:minmax(200px,260px) minmax(0,1fr);column-gap:48px;row-gap:18px;padding:40px 0 40px 22px;border-top:1px solid var(--line)}
+.direction-entry:first-child{border-top:0;padding-top:8px}
+.direction-entry:before{content:'';position:absolute;left:0;top:44px;width:4px;height:56px;border-radius:2px;background:var(--accent)}
+.direction-entry:first-child:before{top:12px}
+.direction-teal{--accent:#2f7385;--accent-soft:#e6f1f3}
+.direction-lavender{--accent:#6c6a9c;--accent-soft:#eeedf6}
+.direction-sage{--accent:#5f7f5a;--accent-soft:#e9f0e6}
+.direction-heading{grid-row:1 / span 3}
+.direction-number{margin:0 0 6px;font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--accent)}
+.direction-heading h2{margin:0;font-size:clamp(1.375rem,1.2rem + .5vw,1.75rem);line-height:1.25;color:var(--ink)}
+.direction-part h3{margin:0 0 6px;font-size:15px;font-weight:700;color:var(--accent)}
+.direction-part p{margin:0;font-family:var(--reading);font-size:1.125rem;line-height:1.75;color:#354b5f;max-width:68ch}
+.direction-link{color:var(--accent);font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.direction-link:hover{text-decoration-thickness:2px}
+.direction-papers{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 0;padding:0;list-style:none}
+.direction-paper{display:inline-flex;align-items:baseline;gap:8px;padding:7px 14px;border:1px solid var(--accent);border-radius:999px;background:var(--accent-soft);color:var(--ink);font-size:14px;line-height:1.3;text-decoration:none;transition:background .15s,color .15s}
+.direction-paper:hover,.direction-paper:focus-visible{background:var(--accent);color:#fff}
+.direction-paper-name{font-weight:700}
+.direction-paper-venue{font-size:13px;opacity:.8}
+@media (max-width:860px){.direction-entry{grid-template-columns:1fr;padding:32px 0 32px 18px}.direction-heading{grid-row:auto}.direction-entry:before{top:36px;height:44px}.direction-part p{font-size:1.0625rem}}

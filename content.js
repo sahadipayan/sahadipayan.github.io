@@ -798,6 +798,172 @@ const portfolioContent = {
       ]
     }
   ],
+  // Research page: directions shown below the overview illustration, in the same order as the figure.
+  // "links" turns the first mention of each name in "how" into a link (publication slug, or a full URL).
+  researchDirections: [
+    {
+      "id": "assets-threats",
+      "theme": "teal",
+      "title": "Knowing what to protect",
+      "why": "Security verification starts with two questions: which signals in a design hold something worth protecting, and how could an attacker reach them? The answers shape every later step, from threat models to security properties. Today, security experts answer these questions by hand, which takes time and does not scale to large SoCs.",
+      "how": "We built LLM-based frameworks that answer these questions with far less manual effort. LAsset identifies security assets from design specifications and RTL, and maps how assets in different modules depend on each other. SecID goes a step further and finds secondary assets: the internal signals an attacker could use to reach a primary asset. It combines deterministic RTL analysis, bounded simulation and LLM reasoning, and backs each decision with evidence. ThreatLens uses retrieval-augmented generation and engineer feedback to produce threat models and security test plans.",
+      "links": {
+        "LAsset": "lasset",
+        "SecID": "secid",
+        "ThreatLens": "threatlens"
+      },
+      "papers": [
+        {
+          "slug": "lasset",
+          "label": "LAsset",
+          "venue": "DATE 2026"
+        },
+        {
+          "slug": "secid",
+          "label": "SecID",
+          "venue": "DATE 2027"
+        },
+        {
+          "slug": "threatlens",
+          "label": "ThreatLens",
+          "venue": "VTS 2025"
+        }
+      ]
+    },
+    {
+      "id": "rtl-bugs",
+      "theme": "teal",
+      "title": "Finding security bugs in RTL",
+      "why": "A security bug that reaches silicon is often impossible to patch. Catching it at RTL depends on expert reviewers and fixed rule sets, which are slow to adapt to new designs and new weaknesses. General-purpose LLMs lack hardware security knowledge, and a full SoC is far too large for them to read at once.",
+      "how": "BugWhisperer fine-tunes an open-source LLM with hardware security knowledge so that it can detect vulnerabilities in RTL, and we released the model for the research community. SoCureLLM handles SoC-scale designs by dividing them into parts an LLM can process. It finds vulnerabilities across RISC-V SoCs and turns what it learns into a reusable database of security policies.",
+      "links": {
+        "BugWhisperer": "bugwhisperer",
+        "SoCureLLM": "socurellm"
+      },
+      "papers": [
+        {
+          "slug": "bugwhisperer",
+          "label": "BugWhisperer",
+          "venue": "VTS 2025"
+        },
+        {
+          "slug": "socurellm",
+          "label": "SoCureLLM",
+          "venue": "HOST 2025"
+        }
+      ]
+    },
+    {
+      "id": "security-properties",
+      "theme": "teal",
+      "title": "Writing security properties",
+      "why": "Formal tools can prove that a design is secure, but only against the properties engineers write for them. Writing security properties as SystemVerilog Assertions is slow and needs deep expertise, and a small syntax error is enough to stop the tools.",
+      "how": "Assertain combines RTL analysis, mapping to the Common Weakness Enumeration (CWE) and threat models to generate security properties and executable assertions. It then checks and refines its own output until the assertions are both syntactically correct and consistent with the design. At ChipStack, I worked on LLM-guided correction of assertion syntax errors, using knowledge distillation to give a small open model the skill of a much larger one. That work led to a published U.S. patent application.",
+      "links": {
+        "Assertain": "assertain"
+      },
+      "papers": [
+        {
+          "slug": "assertain",
+          "label": "Assertain",
+          "venue": "MDTS 2026"
+        },
+        {
+          "slug": "circuit-verification-code",
+          "label": "U.S. patent application",
+          "venue": "2026"
+        }
+      ]
+    },
+    {
+      "id": "agentic-verification",
+      "theme": "teal",
+      "title": "Agentic AI across the verification flow",
+      "why": "Security verification is a chain of tasks: understanding the design, finding assets, modeling threats, writing tests and properties, and checking the results. Tools that each handle one step leave engineers to connect them by hand. General-purpose chatbots are not a safe substitute, because they hallucinate and rely on outdated knowledge.",
+      "how": "Our early study, LLM for SoC Security, examined what LLMs can and cannot do for SoC security and set the direction for this work. SV-LLM connects specialized agents for verification questions, asset identification, threat modeling, test plan and property generation, vulnerability detection and simulation-based bug validation. VeriChat gives engineers an assistant whose three cooperating agents use retrieval to reduce hallucination, and which runs open-source EDA tools such as Icarus Verilog, Yosys and SymbiYosys to check its answers. At Caspia Technologies, I now lead SVx, which brings this agentic approach to formal security verification in industry.",
+      "links": {
+        "LLM for SoC Security": "llm-soc-security",
+        "SV-LLM": "sv-llm",
+        "VeriChat": "verichat",
+        "SVx": "https://caspiatechnologies.com/svx/"
+      },
+      "papers": [
+        {
+          "slug": "llm-soc-security",
+          "label": "LLM for SoC Security",
+          "venue": "IEEE Access 2024"
+        },
+        {
+          "slug": "sv-llm",
+          "label": "SV-LLM",
+          "venue": "arXiv 2025"
+        },
+        {
+          "slug": "verichat",
+          "label": "VeriChat",
+          "venue": "COINS 2026"
+        }
+      ]
+    },
+    {
+      "id": "data-trust",
+      "theme": "lavender",
+      "title": "Data and trust for hardware AI",
+      "why": "AI methods for hardware security need data, but very few hardware designs are labeled with their security weaknesses, and building such datasets by hand is impractical. At the same time, engineers increasingly use LLMs to write RTL without knowing whether the generated designs are secure.",
+      "how": "For the Vulnerable Hardware Database, we built an LLM-based framework that inserts known security weaknesses into finite-state machine designs and checks each result, producing a large open database for training and benchmarking. In Trusting the Machine, we tested RTL generated by leading LLMs and found that most of the designs contained at least one security vulnerability, such as missing access control or a non-secure datapath.",
+      "links": {
+        "Vulnerable Hardware Database": "vulnerable-hardware-database",
+        "Trusting the Machine": "trusting-the-machine"
+      },
+      "papers": [
+        {
+          "slug": "vulnerable-hardware-database",
+          "label": "Vulnerable Hardware Database",
+          "venue": "HOST 2024"
+        },
+        {
+          "slug": "trusting-the-machine",
+          "label": "Trusting the Machine",
+          "venue": "MLCAD 2025"
+        }
+      ]
+    },
+    {
+      "id": "side-channels",
+      "theme": "sage",
+      "title": "Physical side-channel security",
+      "why": "Power and electromagnetic side channels can leak secret keys even from cryptography that is mathematically secure. Testing fabricated chips finds these leaks too late to fix cheaply. Analysis at RTL or gate level is earlier, but it misses how the layout shapes power, and accurate layout-level simulation is slow.",
+      "how": "Secure Physical Design lays out a roadmap for security sign-off during physical design, including the use of AI at the layout level. PQC-SEP automates side-channel evaluation of post-quantum cryptography designs, from RTL to layout and on fabricated hardware. PD-PSC uses a graph neural network to predict power traces for new layouts, which makes layout-level leakage assessment much faster than simulation. DL-SCADS combines signal decomposition with deep learning to recover secret keys from power and electromagnetic traces of AES and post-quantum designs, showing how strong learning-based attacks have become.",
+      "links": {
+        "Secure Physical Design": "secure-physical-design",
+        "PQC-SEP": "pqc-sep",
+        "PD-PSC": "pd-psc",
+        "DL-SCADS": "dl-scads"
+      },
+      "papers": [
+        {
+          "slug": "secure-physical-design",
+          "label": "Secure Physical Design",
+          "venue": "IACR ePrint 2022"
+        },
+        {
+          "slug": "pqc-sep",
+          "label": "PQC-SEP",
+          "venue": "IACR ePrint 2022"
+        },
+        {
+          "slug": "pd-psc",
+          "label": "PD-PSC",
+          "venue": "ISCAS 2025"
+        },
+        {
+          "slug": "dl-scads",
+          "label": "DL-SCADS",
+          "venue": "Asilomar 2024"
+        }
+      ]
+    }
+  ],
   projects: [
     {
       themes: ["Agentic AI", "Hardware security"],
