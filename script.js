@@ -951,7 +951,6 @@ if (content.portrait) slideshowPhotos.unshift({...content.portrait, title: 'Dipa
 const slideshowState = {index: 0, paused: motionPreference.matches, visible: true, timer: null};
 const heroSlides = [];
 const slideDots = [];
-let slideshowPlay;
 let slideshowTitle;
 let slideshowCaption;
 let slideshowCount;
@@ -961,11 +960,10 @@ let slideshowAnnouncement;
 function scheduleHeroSlideshow() {
   clearTimeout(slideshowState.timer);
   slideshowState.timer = null;
-  if (!slideshowPlay) return;
-  slideshowPlay.textContent = slideshowState.paused ? 'Play slideshow' : 'Pause slideshow';
-  slideshowPlay.setAttribute('aria-pressed', String(slideshowState.paused));
-  slideshowPlay.hidden = motionPreference.matches || slideshowPhotos.length < 2;
+  if (!heroSlides.length) return;
+  // Holds still while keyboard focus is inside, so a keyboard user can read the photo.
   if (slideshowPhotos.length < 2 || slideshowState.paused || !slideshowState.visible ||
+      heroSlideshow.querySelector(':focus-visible') ||
       motionPreference.matches || document.hidden || document.body.dataset.route !== '/') return;
   slideshowState.timer = setTimeout(() => setHeroSlide(slideshowState.index + 1), 5000);
 }
@@ -973,7 +971,6 @@ function scheduleHeroSlideshow() {
 function setHeroSlide(index, manual = false) {
   if (!slideshowPhotos.length) return;
   slideshowState.index = (index + slideshowPhotos.length) % slideshowPhotos.length;
-  if (manual) slideshowState.paused = true;
   const current = slideshowPhotos[slideshowState.index];
   heroSlides.forEach((slide, position) => {
     const active = position === slideshowState.index;
@@ -1039,29 +1036,19 @@ if (slideshowPhotos.length) {
   previous.setAttribute('aria-label', 'Previous photograph');
   previous.disabled = slideshowPhotos.length < 2;
   previous.addEventListener('click', () => setHeroSlide(slideshowState.index - 1, true));
-  slideshowPlay = element('button', 'slideshow-play', 'Pause slideshow');
-  slideshowPlay.type = 'button';
-  slideshowPlay.addEventListener('click', () => {
-    slideshowState.paused = !slideshowState.paused;
-    scheduleHeroSlideshow();
-  });
   const next = element('button', 'slideshow-arrow', '→');
   next.type = 'button';
   next.setAttribute('aria-label', 'Next photograph');
   next.disabled = slideshowPhotos.length < 2;
   next.addEventListener('click', () => setHeroSlide(slideshowState.index + 1, true));
-  navigation.append(previous, slideshowPlay, next);
+  navigation.append(previous, next);
   controls.append(dots, navigation);
   slideshowAnnouncement = element('p', 'sr-only');
   slideshowAnnouncement.setAttribute('role', 'status');
   slideshowAnnouncement.setAttribute('aria-live', 'polite');
   heroSlideshow.append(stage, slideshowPlaceholder, caption, controls, slideshowAnnouncement);
-  heroSlideshow.addEventListener('focusin', event => {
-    if (!heroSlideshow.contains(event.relatedTarget)) {
-      slideshowState.paused = true;
-      scheduleHeroSlideshow();
-    }
-  });
+  heroSlideshow.addEventListener('focusin', scheduleHeroSlideshow);
+  heroSlideshow.addEventListener('focusout', () => setTimeout(scheduleHeroSlideshow, 0));
   heroSlideshow.addEventListener('keydown', event => {
     if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
       event.preventDefault();
@@ -1080,7 +1067,7 @@ if (slideshowPhotos.length) {
     slideshowState.visible = entries[0].isIntersecting;
     scheduleHeroSlideshow();
   }).observe(heroSlideshow);
-  motionPreference.addEventListener('change', () => {slideshowState.paused = true; scheduleHeroSlideshow();});
+  motionPreference.addEventListener('change', () => {slideshowState.paused = motionPreference.matches; scheduleHeroSlideshow();});
   document.addEventListener('visibilitychange', scheduleHeroSlideshow);
   setHeroSlide(0);
 } else {
@@ -1110,12 +1097,11 @@ if (awardMoments && awardPhotos.length) {
   const counter = element('span', 'award-moments-count');
   const navigation = element('div', 'slideshow-navigation');
   const previous = element('button', 'slideshow-arrow', '\u2190');
-  const play = element('button', 'slideshow-play');
   const next = element('button', 'slideshow-arrow', '\u2192');
-  [previous, play, next].forEach(button => {button.type = 'button';});
+  [previous, next].forEach(button => {button.type = 'button';});
   previous.setAttribute('aria-label', 'Previous award photo');
   next.setAttribute('aria-label', 'Next award photo');
-  navigation.append(previous, play, next);
+  navigation.append(previous, next);
   controls.append(counter, navigation);
   const announcement = element('p', 'sr-only');
   announcement.setAttribute('role', 'status');
@@ -1123,15 +1109,12 @@ if (awardMoments && awardPhotos.length) {
   let index = 0, paused = motionPreference.matches, hovered = false, visible = false, timer;
   function schedule() {
     clearTimeout(timer);
-    play.textContent = paused ? 'Play slideshow' : 'Pause slideshow';
-    play.setAttribute('aria-pressed', String(paused));
     if (awardPhotos.length < 2 || paused || hovered || !visible || document.hidden || !awardMoments.closest('.page').classList.contains('active') || awardMoments.contains(document.activeElement)) return;
     timer = setTimeout(() => show(index + 1), 6500);
   }
   function show(position, manual = false) {
     index = (position + awardPhotos.length) % awardPhotos.length;
     const photo = awardPhotos[index];
-    if (manual) paused = true;
     image.src = photo.src;
     image.alt = photo.alt;
     image.style.objectPosition = photo.objectPosition || 'center';
@@ -1147,8 +1130,6 @@ if (awardMoments && awardPhotos.length) {
   }
   enlarge.addEventListener('click', () => {
     const photo = awardPhotos[index];
-    paused = true;
-    schedule();
     viewerImage.src = photo.src;
     viewerImage.alt = photo.alt;
     viewerTitle.textContent = photo.title;
@@ -1158,7 +1139,6 @@ if (awardMoments && awardPhotos.length) {
   });
   previous.addEventListener('click', () => show(index - 1, true));
   next.addEventListener('click', () => show(index + 1, true));
-  play.addEventListener('click', () => {paused = !paused; schedule();});
   awardMoments.addEventListener('pointerenter', event => {if (event.pointerType === 'mouse') {hovered = true; schedule();}});
   awardMoments.addEventListener('pointerleave', () => {hovered = false; schedule();});
   awardMoments.addEventListener('focusin', schedule);
@@ -1171,7 +1151,7 @@ if (awardMoments && awardPhotos.length) {
   });
   if ('IntersectionObserver' in window) new IntersectionObserver(entries => {visible = entries[0].isIntersecting; schedule();}).observe(awardMoments);
   else visible = true;
-  motionPreference.addEventListener('change', () => {paused = true; schedule();});
+  motionPreference.addEventListener('change', () => {paused = motionPreference.matches; schedule();});
   document.addEventListener('visibilitychange', schedule);
   window.addEventListener('hashchange', schedule);
   show(0);
