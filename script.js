@@ -232,7 +232,7 @@ function linkKnownMentions(root) {
   const nodes = [];
   while (walker.nextNode()) nodes.push(walker.currentNode);
   nodes.forEach(node => {
-    if (node.parentElement.closest('a,button,script,style,textarea,select,option')) return;
+    if (node.parentElement.closest('a,button,script,style,textarea,select,option,svg')) return;
     const text = node.nodeValue;
     const matches = referenceLinks.flatMap(reference =>
       [...text.matchAll(reference.pattern)].map(match => ({index: match.index, text: match[0], href: reference.href, description: reference.description}))

@@ -1118,3 +1118,13 @@ body.site-theme{--brand:#2f6e82;--muted:#526a76}
 .hero-statement .hand-underline,.hero-loop .hand-strike{line-height:1.1}
 .hero-loop .hand-strike svg{top:30%}
 @media(max-width:600px){.site-theme .review-record-table{min-width:0;font-size:14px}.site-theme .review-record-table :is(th,td){padding-left:8px;padding-right:8px}.site-theme .review-record-table :is(thead th:last-child,.review-count){width:5.8em}}
+
+/* Research overview illustration (inline SVG with publication links) */
+.research-overview{margin:0 0 48px;padding:0}
+.research-overview-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px}
+.research-overview-svg{display:block;width:100%;height:auto}
+.research-overview figcaption{margin-top:12px;font-size:14px;line-height:1.6;color:var(--muted)}
+.research-overview .ro-link{cursor:pointer}
+.research-overview .ro-link:hover text,.research-overview .ro-link:focus-visible text{text-decoration:underline;text-underline-offset:3px;opacity:.85}
+.research-overview .ro-link:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media (max-width:760px){.research-overview-svg{width:900px;max-width:none}}

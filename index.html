@@ -140,6 +140,436 @@
 </section>
 <section class="page" data-route="/projects" data-description="Explore Dipayan Saha&#x27;s research in agentic AI, hardware security verification, language models, and power side-channel analysis." id="projects">
 <div class="page-heading"><h1 class="sr-only">Research</h1></div>
+<figure class="research-overview" aria-labelledby="research-overview-caption">
+<div class="research-overview-scroll" tabindex="0" role="region" aria-label="Research overview illustration (scrolls sideways on small screens)"><svg xmlns="http://www.w3.org/2000/svg" class="research-overview-svg" viewBox="0 0 1600 680" font-family="Arial, Helvetica, 'Liberation Sans', sans-serif" role="img" aria-labelledby="ro-t ro-d"><title id="ro-t">Overview of Dipayan Saha's research</title><desc id="ro-d">An illustration of the chip design flow from specification to silicon. LLM agents work on the specification, RTL and pre-silicon verification stages; deep learning models analyze side-channel leakage at the layout and silicon stages; a vulnerable hardware database trains and evaluates the LLM work. Each stage is labeled with the research frameworks that address it.</desc><defs>
+<filter id="ro-sh" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#28465a" flood-opacity=".16"/></filter>
+<radialGradient id="ro-hot"><stop offset="0" stop-color="#e0573c" stop-opacity=".85"/><stop offset=".5" stop-color="#f0a043" stop-opacity=".45"/><stop offset="1" stop-color="#f6d06b" stop-opacity="0"/></radialGradient>
+<linearGradient id="ro-rib" x1="0" x2="1"><stop offset="0" stop-color="#2f7385" stop-opacity=".22"/><stop offset=".62" stop-color="#2f7385" stop-opacity=".22"/><stop offset=".64" stop-color="#5f7f5a" stop-opacity=".26"/><stop offset="1" stop-color="#5f7f5a" stop-opacity=".26"/></linearGradient>
+<linearGradient id="ro-hub" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f8a9c"/><stop offset="1" stop-color="#2a6576"/></linearGradient>
+<linearGradient id="ro-dlg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#76966f"/><stop offset="1" stop-color="#557450"/></linearGradient>
+<linearGradient id="ro-pkg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b4a56"/><stop offset="1" stop-color="#1f2a33"/></linearGradient>
+<marker id="ro-ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="context-stroke"/></marker>
+</defs><rect width="1600" height="680" fill="#fffefa"/><path d="M40 512H1530l26 12-26 12H40z" fill="url(#ro-rib)"/>
+<g filter="url(#ro-sh)"><rect x="108" y="288" width="140" height="185" rx="5" fill="#f3f1ea" stroke="#b9b5a8"/><rect x="90" y="300" width="140" height="185" rx="5" fill="#fff" stroke="#9fa9ad"/></g>
+<rect x="104" y="316" width="80" height="9" rx="2" fill="#2f7385"/>
+<rect x="104" y="338" width="112" height="5" rx="2" fill="#c9d3d7"/>
+<rect x="104" y="351" width="104" height="5" rx="2" fill="#c9d3d7"/>
+<rect x="104" y="364" width="112" height="5" rx="2" fill="#c9d3d7"/>
+<rect x="104" y="377" width="86" height="5" rx="2" fill="#c9d3d7"/>
+<rect x="104" y="390" width="108" height="5" rx="2" fill="#c9d3d7"/>
+<rect x="104" y="403" width="96" height="5" rx="2" fill="#c9d3d7"/>
+<rect x="104" y="422" width="112" height="44" fill="none" stroke="#b8c3c8"/>
+<path d="M104 437h112M104 452h112M144 422v44M180 422v44" stroke="#b8c3c8"/>
+<rect x="104" y="422" width="112" height="15" fill="#d4e8ec" opacity=".7"/>
+<rect x="102" y="361" width="92" height="10" rx="2" fill="#f6d06b" opacity=".55"/>
+<g transform="translate(206,442)"><path d="M0 -24l20 7v13c0 12-8.5 20-20 24-11.5-4-20-12-20-24v-13z" fill="#fff" stroke="#2f7385" stroke-width="2.2"/><circle cx="0" cy="-3" r="5" fill="none" stroke="#2f7385" stroke-width="2.2"/><path d="M0 2v9" stroke="#2f7385" stroke-width="2.2"/></g>
+<g filter="url(#ro-sh)"><rect x="325" y="305" width="250" height="190" rx="7" fill="#22323f"/></g>
+<rect x="325" y="305" width="250" height="24" rx="7" fill="#31434f"/><rect x="325" y="319" width="250" height="10" fill="#31434f"/>
+<circle cx="339" cy="317" r="4" fill="#e0705a"/>
+<circle cx="353" cy="317" r="4" fill="#e8b54c"/>
+<circle cx="367" cy="317" r="4" fill="#79b07a"/>
+<text x="389" y="321" font-size="11" fill="#a9bac4" font-family="DejaVu Sans Mono, monospace">aes_ctrl.sv</text>
+<text x="335" y="349" font-size="10.5" fill="#5e7280" font-family="DejaVu Sans Mono, monospace">1</text>
+<text x="355" y="349" font-size="11.5" xml:space="preserve" font-family="DejaVu Sans Mono, monospace"><tspan fill="#7fc4d6">module </tspan><tspan fill="#e8d9a8">aes_ctrl</tspan><tspan fill="#c9d3d7">(</tspan></text>
+<text x="335" y="365" font-size="10.5" fill="#5e7280" font-family="DejaVu Sans Mono, monospace">2</text>
+<text x="355" y="365" font-size="11.5" xml:space="preserve" font-family="DejaVu Sans Mono, monospace"><tspan fill="#7fc4d6">  input  </tspan><tspan fill="#9fd09f">logic </tspan><tspan fill="#c9d3d7">clk, rst_n,</tspan></text>
+<text x="335" y="381" font-size="10.5" fill="#5e7280" font-family="DejaVu Sans Mono, monospace">3</text>
+<text x="355" y="381" font-size="11.5" xml:space="preserve" font-family="DejaVu Sans Mono, monospace"><tspan fill="#7fc4d6">  input  </tspan><tspan fill="#9fd09f">logic </tspan><tspan fill="#c9d3d7">[127:0] key,</tspan></text>
+<text x="335" y="397" font-size="10.5" fill="#5e7280" font-family="DejaVu Sans Mono, monospace">4</text>
+<text x="355" y="397" font-size="11.5" xml:space="preserve" font-family="DejaVu Sans Mono, monospace"><tspan fill="#7fc4d6">  output </tspan><tspan fill="#9fd09f">logic </tspan><tspan fill="#c9d3d7">done);</tspan></text>
+<text x="335" y="413" font-size="10.5" fill="#5e7280" font-family="DejaVu Sans Mono, monospace">5</text>
+<text x="355" y="413" font-size="11.5" xml:space="preserve" font-family="DejaVu Sans Mono, monospace"><tspan fill="#7fc4d6">always_ff </tspan><tspan fill="#c9d3d7">@(posedge clk)</tspan></text>
+<text x="335" y="429" font-size="10.5" fill="#5e7280" font-family="DejaVu Sans Mono, monospace">6</text>
+<text x="355" y="429" font-size="11.5" xml:space="preserve" font-family="DejaVu Sans Mono, monospace"><tspan fill="#7fc4d6">  if </tspan><tspan fill="#c9d3d7">(dbg_en)</tspan></text>
+<rect x="329" y="433" width="242" height="16" fill="#e0573c" opacity=".28"/>
+<text x="335" y="445" font-size="10.5" fill="#5e7280" font-family="DejaVu Sans Mono, monospace">7</text>
+<text x="355" y="445" font-size="11.5" xml:space="preserve" font-family="DejaVu Sans Mono, monospace"><tspan fill="#f1b3a6">    dbg_out &lt;= key;</tspan></text>
+<text x="335" y="461" font-size="10.5" fill="#5e7280" font-family="DejaVu Sans Mono, monospace">8</text>
+<text x="355" y="461" font-size="11.5" xml:space="preserve" font-family="DejaVu Sans Mono, monospace"><tspan fill="#7fc4d6">  else </tspan><tspan fill="#c9d3d7">key_q &lt;= key;</tspan></text>
+<text x="335" y="477" font-size="10.5" fill="#5e7280" font-family="DejaVu Sans Mono, monospace">9</text>
+<text x="355" y="477" font-size="11.5" xml:space="preserve" font-family="DejaVu Sans Mono, monospace"><tspan fill="#7fc4d6">endmodule</tspan></text>
+<g transform="translate(549,443)"><circle r="11" fill="#e0573c"/><ellipse cx="0" cy="2" rx="4.5" ry="6" fill="#fff"/><circle cx="0" cy="-5" r="2.8" fill="#fff"/><path d="M-4.5 0h-3.5M4.5 0h3.5M-4 5l-3 2.5M4 5l3 2.5" stroke="#fff" stroke-width="1.4"/></g>
+<g filter="url(#ro-sh)"><rect x="660" y="295" width="270" height="200" rx="8" fill="#fff" stroke="#8fa0a8" stroke-width="1.5"/></g>
+<text x="672" y="315" font-size="13" fill="#6b7a84" font-weight="700" >SoC</text>
+<rect x="676" y="392" width="238" height="22" rx="4" fill="#eef2f4" stroke="#b8c3c8"/>
+<text x="795" y="407" font-size="11" fill="#6b7a84" text-anchor="middle" >on-chip interconnect</text>
+<rect x="676" y="327" width="70" height="52" rx="4" fill="#e6eef1" stroke="#a8b6bd"/>
+<text x="711.0" y="358.0" font-size="13" fill="#28465a" font-weight="700" text-anchor="middle" >CPU</text>
+<path d="M711.0 379V392" stroke="#a8b6bd" stroke-width="1.5"/>
+<rect x="760" y="327" width="70" height="52" rx="4" fill="#d4e8ec" stroke="#a8b6bd"/>
+<text x="795.0" y="358.0" font-size="13" fill="#28465a" font-weight="700" text-anchor="middle" >Crypto</text>
+<path d="M795.0 379V392" stroke="#a8b6bd" stroke-width="1.5"/>
+<rect x="844" y="327" width="70" height="52" rx="4" fill="#f3ead6" stroke="#a8b6bd"/>
+<text x="879.0" y="358.0" font-size="13" fill="#28465a" font-weight="700" text-anchor="middle" >Debug</text>
+<path d="M879.0 379V392" stroke="#a8b6bd" stroke-width="1.5"/>
+<rect x="676" y="427" width="70" height="52" rx="4" fill="#e6eef1" stroke="#a8b6bd"/>
+<text x="711.0" y="458.0" font-size="13" fill="#28465a" font-weight="700" text-anchor="middle" >Memory</text>
+<path d="M711.0 427V414" stroke="#a8b6bd" stroke-width="1.5"/>
+<rect x="760" y="427" width="70" height="52" rx="4" fill="#d4e8ec" stroke="#a8b6bd"/>
+<text x="795.0" y="458.0" font-size="13" fill="#28465a" font-weight="700" text-anchor="middle" >Key mgr</text>
+<path d="M795.0 427V414" stroke="#a8b6bd" stroke-width="1.5"/>
+<rect x="844" y="427" width="70" height="52" rx="4" fill="#e6eef1" stroke="#a8b6bd"/>
+<text x="879.0" y="458.0" font-size="13" fill="#28465a" font-weight="700" text-anchor="middle" >I/O</text>
+<path d="M879.0 427V414" stroke="#a8b6bd" stroke-width="1.5"/>
+<path d="M830 347H844" stroke="#2f7385" stroke-width="2.4" stroke-dasharray="4 3"/>
+<circle cx="823" cy="333" r="9" fill="#fff" stroke="#2f7385" stroke-width="2"/>
+<path d="M819 333l3 3 5-6" stroke="#2f7385" stroke-width="2" fill="none"/>
+<circle cx="907" cy="333" r="9" fill="#fff" stroke="#e0573c" stroke-width="2"/>
+<path d="M903.5 329.5l7 7M910.5 329.5l-7 7" stroke="#e0573c" stroke-width="2"/>
+<circle cx="823" cy="433" r="9" fill="#fff" stroke="#2f7385" stroke-width="2"/>
+<path d="M819 433l3 3 5-6" stroke="#2f7385" stroke-width="2" fill="none"/>
+<g transform="translate(924,487)"><circle r="22" fill="#ffffff" fill-opacity=".55" stroke="#2f7385" stroke-width="3.5"/><path d="M15 15l18 18" stroke="#2f7385" stroke-width="6" stroke-linecap="round"/></g>
+<g filter="url(#ro-sh)"><rect x="1012" y="293" width="205" height="205" rx="4" fill="#f7f6f1" stroke="#8c9a92" stroke-width="1.5"/></g>
+<rect x="1026.0" y="297" width="9" height="7" fill="#c6b37a"/><rect x="1026.0" y="487" width="9" height="7" fill="#c6b37a"/>
+<rect x="1016" y="307.0" width="7" height="9" fill="#c6b37a"/><rect x="1206" y="307.0" width="7" height="9" fill="#c6b37a"/>
+<rect x="1047.5" y="297" width="9" height="7" fill="#c6b37a"/><rect x="1047.5" y="487" width="9" height="7" fill="#c6b37a"/>
+<rect x="1016" y="328.5" width="7" height="9" fill="#c6b37a"/><rect x="1206" y="328.5" width="7" height="9" fill="#c6b37a"/>
+<rect x="1069.0" y="297" width="9" height="7" fill="#c6b37a"/><rect x="1069.0" y="487" width="9" height="7" fill="#c6b37a"/>
+<rect x="1016" y="350.0" width="7" height="9" fill="#c6b37a"/><rect x="1206" y="350.0" width="7" height="9" fill="#c6b37a"/>
+<rect x="1090.5" y="297" width="9" height="7" fill="#c6b37a"/><rect x="1090.5" y="487" width="9" height="7" fill="#c6b37a"/>
+<rect x="1016" y="371.5" width="7" height="9" fill="#c6b37a"/><rect x="1206" y="371.5" width="7" height="9" fill="#c6b37a"/>
+<rect x="1112.0" y="297" width="9" height="7" fill="#c6b37a"/><rect x="1112.0" y="487" width="9" height="7" fill="#c6b37a"/>
+<rect x="1016" y="393.0" width="7" height="9" fill="#c6b37a"/><rect x="1206" y="393.0" width="7" height="9" fill="#c6b37a"/>
+<rect x="1133.5" y="297" width="9" height="7" fill="#c6b37a"/><rect x="1133.5" y="487" width="9" height="7" fill="#c6b37a"/>
+<rect x="1016" y="414.5" width="7" height="9" fill="#c6b37a"/><rect x="1206" y="414.5" width="7" height="9" fill="#c6b37a"/>
+<rect x="1155.0" y="297" width="9" height="7" fill="#c6b37a"/><rect x="1155.0" y="487" width="9" height="7" fill="#c6b37a"/>
+<rect x="1016" y="436.0" width="7" height="9" fill="#c6b37a"/><rect x="1206" y="436.0" width="7" height="9" fill="#c6b37a"/>
+<rect x="1176.5" y="297" width="9" height="7" fill="#c6b37a"/><rect x="1176.5" y="487" width="9" height="7" fill="#c6b37a"/>
+<rect x="1016" y="457.5" width="7" height="9" fill="#c6b37a"/><rect x="1206" y="457.5" width="7" height="9" fill="#c6b37a"/>
+<rect x="1198.0" y="297" width="9" height="7" fill="#c6b37a"/><rect x="1198.0" y="487" width="9" height="7" fill="#c6b37a"/>
+<rect x="1016" y="479.0" width="7" height="9" fill="#c6b37a"/><rect x="1206" y="479.0" width="7" height="9" fill="#c6b37a"/>
+<rect x="1030" y="313.0" width="169" height="11" fill="#d6e2d1"/>
+<rect x="1032" y="314.5" width="6" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1041" y="314.5" width="17" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1061" y="314.5" width="15" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1079" y="314.5" width="13" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1095" y="314.5" width="11" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1109" y="314.5" width="9" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1121" y="314.5" width="7" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1131" y="314.5" width="18" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1152" y="314.5" width="16" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1171" y="314.5" width="14" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1188" y="314.5" width="12" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1030" y="328.5" width="169" height="11" fill="#e3eadf"/>
+<rect x="1032" y="330.0" width="18" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1053" y="330.0" width="16" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1072" y="330.0" width="14" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1089" y="330.0" width="12" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1104" y="330.0" width="10" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1117" y="330.0" width="8" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1128" y="330.0" width="6" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1137" y="330.0" width="17" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1157" y="330.0" width="15" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1175" y="330.0" width="13" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1191" y="330.0" width="11" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1030" y="344.0" width="169" height="11" fill="#d6e2d1"/>
+<rect x="1032" y="345.5" width="17" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1052" y="345.5" width="15" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1070" y="345.5" width="13" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1086" y="345.5" width="11" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1100" y="345.5" width="9" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1112" y="345.5" width="7" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1122" y="345.5" width="18" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1143" y="345.5" width="16" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1162" y="345.5" width="14" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1179" y="345.5" width="12" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1030" y="359.5" width="169" height="11" fill="#e3eadf"/>
+<rect x="1032" y="361.0" width="16" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1051" y="361.0" width="14" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1068" y="361.0" width="12" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1083" y="361.0" width="10" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1096" y="361.0" width="8" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1107" y="361.0" width="6" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1116" y="361.0" width="17" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1136" y="361.0" width="15" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1154" y="361.0" width="13" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1170" y="361.0" width="11" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1184" y="361.0" width="9" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1030" y="375.0" width="169" height="11" fill="#d6e2d1"/>
+<rect x="1032" y="376.5" width="15" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1050" y="376.5" width="13" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1066" y="376.5" width="11" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1080" y="376.5" width="9" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1092" y="376.5" width="7" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1102" y="376.5" width="18" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1123" y="376.5" width="16" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1142" y="376.5" width="14" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1159" y="376.5" width="12" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1174" y="376.5" width="10" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1187" y="376.5" width="8" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1030" y="390.5" width="169" height="11" fill="#e3eadf"/>
+<rect x="1032" y="392.0" width="14" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1049" y="392.0" width="12" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1064" y="392.0" width="10" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1077" y="392.0" width="8" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1088" y="392.0" width="6" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1097" y="392.0" width="17" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1117" y="392.0" width="15" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1135" y="392.0" width="13" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1151" y="392.0" width="11" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1165" y="392.0" width="9" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1177" y="392.0" width="7" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1187" y="392.0" width="18" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1030" y="406.0" width="169" height="11" fill="#d6e2d1"/>
+<rect x="1032" y="407.5" width="13" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1048" y="407.5" width="11" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1062" y="407.5" width="9" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1074" y="407.5" width="7" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1084" y="407.5" width="18" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1105" y="407.5" width="16" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1124" y="407.5" width="14" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1141" y="407.5" width="12" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1156" y="407.5" width="10" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1169" y="407.5" width="8" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1180" y="407.5" width="6" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1189" y="407.5" width="17" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1030" y="421.5" width="169" height="11" fill="#e3eadf"/>
+<rect x="1032" y="423.0" width="12" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1047" y="423.0" width="10" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1060" y="423.0" width="8" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1071" y="423.0" width="6" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1080" y="423.0" width="17" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1100" y="423.0" width="15" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1118" y="423.0" width="13" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1134" y="423.0" width="11" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1148" y="423.0" width="9" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1160" y="423.0" width="7" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1170" y="423.0" width="18" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1191" y="423.0" width="16" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1030" y="437.0" width="169" height="11" fill="#d6e2d1"/>
+<rect x="1032" y="438.5" width="11" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1046" y="438.5" width="9" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1058" y="438.5" width="7" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1068" y="438.5" width="18" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1089" y="438.5" width="16" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1108" y="438.5" width="14" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1125" y="438.5" width="12" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1140" y="438.5" width="10" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1153" y="438.5" width="8" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1164" y="438.5" width="6" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1173" y="438.5" width="17" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1030" y="452.5" width="169" height="11" fill="#e3eadf"/>
+<rect x="1032" y="454.0" width="10" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1045" y="454.0" width="8" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1056" y="454.0" width="6" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1065" y="454.0" width="17" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1085" y="454.0" width="15" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1103" y="454.0" width="13" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1119" y="454.0" width="11" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1133" y="454.0" width="9" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1145" y="454.0" width="7" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1155" y="454.0" width="18" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1176" y="454.0" width="16" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1030" y="468.0" width="169" height="11" fill="#d6e2d1"/>
+<rect x="1032" y="469.5" width="9" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1044" y="469.5" width="7" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1054" y="469.5" width="18" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1075" y="469.5" width="16" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1094" y="469.5" width="14" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1111" y="469.5" width="12" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1126" y="469.5" width="10" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1139" y="469.5" width="8" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1150" y="469.5" width="6" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1159" y="469.5" width="17" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1179" y="469.5" width="15" height="8" fill="#a9bea2" opacity=".8"/>
+<rect x="1038" y="321" width="58" height="50" fill="#cfd9e4" stroke="#8ea0b4"/>
+<rect x="1132" y="413" width="60" height="56" fill="#cfd9e4" stroke="#8ea0b4"/>
+<path d="M1032 393H1162V333H1198M1067 371V463H1132M1108 313V483" stroke="#5f86b0" stroke-width="2" fill="none" opacity=".75"/>
+<path d="M1042 433H1112V403H1198" stroke="#b0705f" stroke-width="2" fill="none" opacity=".7"/>
+<circle cx="1162" cy="441" r="48" fill="url(#ro-hot)"/>
+<circle cx="1074" cy="351" r="28" fill="url(#ro-hot)" opacity=".6"/>
+<rect x="1269" y="392.0" width="10" height="5" fill="#b9c0c6"/><rect x="1389" y="392.0" width="10" height="5" fill="#b9c0c6"/>
+<rect x="1290.0" y="371" width="5" height="10" fill="#b9c0c6"/><rect x="1290.0" y="491" width="5" height="10" fill="#b9c0c6"/>
+<rect x="1269" y="406.5" width="10" height="5" fill="#b9c0c6"/><rect x="1389" y="406.5" width="10" height="5" fill="#b9c0c6"/>
+<rect x="1304.5" y="371" width="5" height="10" fill="#b9c0c6"/><rect x="1304.5" y="491" width="5" height="10" fill="#b9c0c6"/>
+<rect x="1269" y="421.0" width="10" height="5" fill="#b9c0c6"/><rect x="1389" y="421.0" width="10" height="5" fill="#b9c0c6"/>
+<rect x="1319.0" y="371" width="5" height="10" fill="#b9c0c6"/><rect x="1319.0" y="491" width="5" height="10" fill="#b9c0c6"/>
+<rect x="1269" y="435.5" width="10" height="5" fill="#b9c0c6"/><rect x="1389" y="435.5" width="10" height="5" fill="#b9c0c6"/>
+<rect x="1333.5" y="371" width="5" height="10" fill="#b9c0c6"/><rect x="1333.5" y="491" width="5" height="10" fill="#b9c0c6"/>
+<rect x="1269" y="450.0" width="10" height="5" fill="#b9c0c6"/><rect x="1389" y="450.0" width="10" height="5" fill="#b9c0c6"/>
+<rect x="1348.0" y="371" width="5" height="10" fill="#b9c0c6"/><rect x="1348.0" y="491" width="5" height="10" fill="#b9c0c6"/>
+<rect x="1269" y="464.5" width="10" height="5" fill="#b9c0c6"/><rect x="1389" y="464.5" width="10" height="5" fill="#b9c0c6"/>
+<rect x="1362.5" y="371" width="5" height="10" fill="#b9c0c6"/><rect x="1362.5" y="491" width="5" height="10" fill="#b9c0c6"/>
+<rect x="1269" y="479.0" width="10" height="5" fill="#b9c0c6"/><rect x="1389" y="479.0" width="10" height="5" fill="#b9c0c6"/>
+<rect x="1377.0" y="371" width="5" height="10" fill="#b9c0c6"/><rect x="1377.0" y="491" width="5" height="10" fill="#b9c0c6"/>
+<g filter="url(#ro-sh)"><rect x="1278" y="380" width="112" height="112" rx="6" fill="url(#ro-pkg)"/></g>
+<rect x="1304" y="406" width="60" height="60" rx="3" fill="none" stroke="#56656f"/>
+<circle cx="1292" cy="394" r="3.5" fill="#56656f"/>
+<path d="M1399 420 C1430 420 1420 360 1450 360" stroke="#5f7f5a" stroke-width="2.5" fill="none"/>
+<g filter="url(#ro-sh)"><rect x="1428" y="290" width="150" height="128" rx="8" fill="#e9ecee" stroke="#9aa6ad"/></g>
+<rect x="1438" y="300" width="130" height="90" rx="3" fill="#1e2b26"/>
+<path d="M1464 300v90" stroke="#33463e" stroke-width="1"/>
+<path d="M1490 300v90" stroke="#33463e" stroke-width="1"/>
+<path d="M1516 300v90" stroke="#33463e" stroke-width="1"/>
+<path d="M1542 300v90" stroke="#33463e" stroke-width="1"/>
+<path d="M1438 322.5h130" stroke="#33463e" stroke-width="1"/>
+<path d="M1438 345.0h130" stroke="#33463e" stroke-width="1"/>
+<path d="M1438 367.5h130" stroke="#33463e" stroke-width="1"/>
+<polyline points="1438.0,357.9 1440.0,359.2 1442.0,363.5 1444.0,362.8 1446.0,362.5 1448.0,364.7 1450.0,367.4 1452.0,364.4 1454.0,361.8 1456.0,355.1 1458.0,355.8 1460.0,352.5 1462.0,351.4 1464.0,351.5 1466.0,353.9 1468.0,333.7 1470.0,349.3 1472.0,365.4 1474.0,367.2 1476.0,363.4 1478.0,364.4 1480.0,366.1 1482.0,365.4 1484.0,364.2 1486.0,362.0 1488.0,353.4 1490.0,355.9 1492.0,355.5 1494.0,354.2 1496.0,352.5 1498.0,356.6 1500.0,355.7 1502.0,364.9 1504.0,366.5 1506.0,365.5 1508.0,364.3 1510.0,341.1 1512.0,351.3 1514.0,366.0 1516.0,363.4 1518.0,358.3 1520.0,355.5 1522.0,355.5 1524.0,353.5 1526.0,351.6 1528.0,353.9 1530.0,359.9 1532.0,356.0 1534.0,358.4 1536.0,365.1 1538.0,363.7 1540.0,366.3 1542.0,365.3 1544.0,363.0 1546.0,366.3 1548.0,329.5 1550.0,356.9 1552.0,353.3 1554.0,355.5 1556.0,352.2 1558.0,353.4 1560.0,358.0 1562.0,356.6 1564.0,360.9 1566.0,365.9 1568.0,361.4" fill="none" stroke="#8fe08a" stroke-width="1.6"/>
+<circle cx="1454" cy="404" r="6" fill="#c3ccd1" stroke="#9aa6ad"/>
+<circle cx="1482" cy="404" r="6" fill="#c3ccd1" stroke="#9aa6ad"/>
+<circle cx="1510" cy="404" r="6" fill="#c3ccd1" stroke="#9aa6ad"/>
+<circle cx="1538" cy="404" r="6" fill="#c3ccd1" stroke="#9aa6ad"/>
+<path d="M600 168 Q382.5 248 165 286" stroke="#2f7385" stroke-width="2" fill="none" stroke-dasharray="6 5" opacity=".75" marker-end="url(#ro-ah)"/>
+<path d="M600 168 Q525.0 248 450 291" stroke="#2f7385" stroke-width="2" fill="none" stroke-dasharray="6 5" opacity=".75" marker-end="url(#ro-ah)"/>
+<path d="M600 168 Q697.5 248 795 281" stroke="#2f7385" stroke-width="2" fill="none" stroke-dasharray="6 5" opacity=".75" marker-end="url(#ro-ah)"/>
+<path d="M600 128L513.5 106.8" stroke="#2f7385" stroke-width="1.6" opacity=".55"/>
+<path d="M600 128L568.5 69.7" stroke="#2f7385" stroke-width="1.6" opacity=".55"/>
+<path d="M600 128L631.5 69.7" stroke="#2f7385" stroke-width="1.6" opacity=".55"/>
+<path d="M600 128L686.5 106.8" stroke="#2f7385" stroke-width="1.6" opacity=".55"/>
+<path d="M600 128L686.5 149.2" stroke="#2f7385" stroke-width="1.6" opacity=".55"/>
+<path d="M600 128L513.5 149.2" stroke="#2f7385" stroke-width="1.6" opacity=".55"/>
+<g transform="translate(513.5,106.8)"><circle r="17" fill="#fff" stroke="#2f7385" stroke-width="2"/><rect x="-8" y="-6" width="16" height="12" rx="3" fill="#d4e8ec" stroke="#2f7385" stroke-width="1.4"/><circle cx="-3" cy="0" r="1.6" fill="#2f7385"/><circle cx="3" cy="0" r="1.6" fill="#2f7385"/><path d="M0 -6v-4" stroke="#2f7385" stroke-width="1.4"/></g>
+<g transform="translate(568.5,69.7)"><circle r="17" fill="#fff" stroke="#2f7385" stroke-width="2"/><rect x="-8" y="-6" width="16" height="12" rx="3" fill="#d4e8ec" stroke="#2f7385" stroke-width="1.4"/><circle cx="-3" cy="0" r="1.6" fill="#2f7385"/><circle cx="3" cy="0" r="1.6" fill="#2f7385"/><path d="M0 -6v-4" stroke="#2f7385" stroke-width="1.4"/></g>
+<g transform="translate(631.5,69.7)"><circle r="17" fill="#fff" stroke="#2f7385" stroke-width="2"/><rect x="-8" y="-6" width="16" height="12" rx="3" fill="#d4e8ec" stroke="#2f7385" stroke-width="1.4"/><circle cx="-3" cy="0" r="1.6" fill="#2f7385"/><circle cx="3" cy="0" r="1.6" fill="#2f7385"/><path d="M0 -6v-4" stroke="#2f7385" stroke-width="1.4"/></g>
+<g transform="translate(686.5,106.8)"><circle r="17" fill="#fff" stroke="#2f7385" stroke-width="2"/><rect x="-8" y="-6" width="16" height="12" rx="3" fill="#d4e8ec" stroke="#2f7385" stroke-width="1.4"/><circle cx="-3" cy="0" r="1.6" fill="#2f7385"/><circle cx="3" cy="0" r="1.6" fill="#2f7385"/><path d="M0 -6v-4" stroke="#2f7385" stroke-width="1.4"/></g>
+<g transform="translate(686.5,149.2)"><circle r="17" fill="#fff" stroke="#2f7385" stroke-width="2"/><rect x="-8" y="-6" width="16" height="12" rx="3" fill="#d4e8ec" stroke="#2f7385" stroke-width="1.4"/><circle cx="-3" cy="0" r="1.6" fill="#2f7385"/><circle cx="3" cy="0" r="1.6" fill="#2f7385"/><path d="M0 -6v-4" stroke="#2f7385" stroke-width="1.4"/></g>
+<g transform="translate(513.5,149.2)"><circle r="17" fill="#fff" stroke="#2f7385" stroke-width="2"/><rect x="-8" y="-6" width="16" height="12" rx="3" fill="#d4e8ec" stroke="#2f7385" stroke-width="1.4"/><circle cx="-3" cy="0" r="1.6" fill="#2f7385"/><circle cx="3" cy="0" r="1.6" fill="#2f7385"/><path d="M0 -6v-4" stroke="#2f7385" stroke-width="1.4"/></g>
+<g filter="url(#ro-sh)"><circle cx="600" cy="128" r="40" fill="url(#ro-hub)"/></g>
+<text x="600" y="135" font-size="22" fill="#fff" font-weight="700" text-anchor="middle" >LLM</text>
+<a class="ro-link" href="#/publications/llm-soc-security" target="_blank" rel="noopener noreferrer" aria-label="LLM for SoC Security (opens the publication in a new tab)">
+<text x="722" y="78" font-size="16" fill="#2f7385" font-weight="700" >LLM for SoC Security</text>
+</a>
+<text x="898" y="78" font-size="14" fill="#6b7a84" font-style="italic" >early study</text>
+<a class="ro-link" href="#/publications/sv-llm" target="_blank" rel="noopener noreferrer" aria-label="SV-LLM (opens the publication in a new tab)">
+<text x="722" y="114" font-size="20" fill="#2f7385" font-weight="700" >SV-LLM</text>
+</a>
+<text x="722" y="134" font-size="14.5" fill="#6b7a84" font-style="italic" >multi-agent security verification</text>
+<rect x="722" y="148" width="56" height="26" rx="13" fill="#d4e8ec" stroke="#2f7385"/>
+<a class="ro-link" href="https://caspiatechnologies.com/svx/" target="_blank" rel="noopener noreferrer" aria-label="SVx at Caspia Technologies (opens the product page in a new tab)">
+<text x="750" y="166" font-size="15" fill="#2f7385" font-weight="700" text-anchor="middle" >SVx</text>
+</a>
+<g filter="url(#ro-sh)"><path d="M330 118h92a10 10 0 0 1 10 10v34a10 10 0 0 1-10 10h-62l-16 14 2-14h-16a10 10 0 0 1-10-10v-34a10 10 0 0 1 10-10z" fill="#fff" stroke="#2f7385" stroke-width="1.8"/></g>
+<rect x="334" y="134" width="70" height="6" rx="3" fill="#d4e8ec"/>
+<rect x="334" y="148" width="54" height="6" rx="3" fill="#d4e8ec"/>
+<a class="ro-link" href="#/publications/verichat" target="_blank" rel="noopener noreferrer" aria-label="VeriChat (opens the publication in a new tab)">
+<text x="376" y="200" font-size="16" fill="#2f7385" font-weight="700" text-anchor="middle" >VeriChat</text>
+</a>
+<path d="M430 142 L492 132" stroke="#2f7385" stroke-width="1.4" stroke-dasharray="3 4" opacity=".6"/>
+<g filter="url(#ro-sh)"><path d="M116 92v58c0 8 15 14 34 14s34-6 34-14v-58" fill="#e2e1f1" stroke="#6c6a9c" stroke-width="2"/></g>
+<ellipse cx="150" cy="92" rx="34" ry="12" fill="#fff" stroke="#6c6a9c" stroke-width="2"/>
+<path d="M116 112c0 8 15 14 34 14s34-6 34-14" fill="none" stroke="#6c6a9c" stroke-width="1.4"/>
+<path d="M116 132c0 8 15 14 34 14s34-6 34-14" fill="none" stroke="#6c6a9c" stroke-width="1.4"/>
+<a class="ro-link" href="#/publications/vulnerable-hardware-database" target="_blank" rel="noopener noreferrer" aria-label="Vulnerable Hardware Database (opens the publication in a new tab)">
+<text x="150" y="192" font-size="15.5" fill="#6c6a9c" font-weight="700" text-anchor="middle" >Vulnerable Hardware</text>
+</a>
+<a class="ro-link" href="#/publications/vulnerable-hardware-database" target="_blank" rel="noopener noreferrer" aria-label="Vulnerable Hardware Database (opens the publication in a new tab)">
+<text x="150" y="211" font-size="15.5" fill="#6c6a9c" font-weight="700" text-anchor="middle" >Database</text>
+</a>
+<path d="M190 112 C260 52 410 38 554 102" stroke="#6c6a9c" stroke-width="2" fill="none" marker-end="url(#ro-ah)"/>
+<text x="268" y="62" font-size="13.5" fill="#6c6a9c" font-style="italic" >trains &amp; evaluates</text>
+<path d="M1245 96.0L1307 72.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 96.0L1307 96.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 96.0L1307 120.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 96.0L1307 144.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 96.0L1307 168.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 120.0L1307 72.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 120.0L1307 96.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 120.0L1307 120.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 120.0L1307 144.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 120.0L1307 168.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 144.0L1307 72.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 144.0L1307 96.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 144.0L1307 120.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 144.0L1307 144.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1245 144.0L1307 168.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 72.0L1369 72.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 72.0L1369 96.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 72.0L1369 120.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 72.0L1369 144.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 72.0L1369 168.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 96.0L1369 72.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 96.0L1369 96.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 96.0L1369 120.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 96.0L1369 144.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 96.0L1369 168.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 120.0L1369 72.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 120.0L1369 96.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 120.0L1369 120.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 120.0L1369 144.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 120.0L1369 168.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 144.0L1369 72.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 144.0L1369 96.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 144.0L1369 120.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 144.0L1369 144.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 144.0L1369 168.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 168.0L1369 72.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 168.0L1369 96.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 168.0L1369 120.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 168.0L1369 144.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1307 168.0L1369 168.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1369 72.0L1431 108.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1369 72.0L1431 132.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1369 96.0L1431 108.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1369 96.0L1431 132.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1369 120.0L1431 108.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1369 120.0L1431 132.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1369 144.0L1431 108.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1369 144.0L1431 132.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1369 168.0L1431 108.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<path d="M1369 168.0L1431 132.0" stroke="#5f7f5a" stroke-width="1" opacity=".35"/>
+<circle cx="1245" cy="96.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1245" cy="120.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1245" cy="144.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1307" cy="72.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1307" cy="96.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1307" cy="120.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1307" cy="144.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1307" cy="168.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1369" cy="72.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1369" cy="96.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1369" cy="120.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1369" cy="144.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1369" cy="168.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1431" cy="108.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<circle cx="1431" cy="132.0" r="8" fill="#fff" stroke="#5f7f5a" stroke-width="2"/>
+<rect x="1215" y="42" width="246" height="156" rx="12" fill="none" stroke="#5f7f5a" stroke-width="1.2" stroke-dasharray="2 4" opacity=".7"/>
+<text x="1338" y="32" font-size="14.5" fill="#5f7f5a" font-style="italic" text-anchor="middle" >deep learning for side-channel analysis</text>
+<path d="M1338 198 Q1226.5 270 1115 279" stroke="#5f7f5a" stroke-width="2" fill="none" stroke-dasharray="6 5" opacity=".8" marker-end="url(#ro-ah)"/>
+<path d="M1338 198 Q1411.5 270 1485 278" stroke="#5f7f5a" stroke-width="2" fill="none" stroke-dasharray="6 5" opacity=".8" marker-end="url(#ro-ah)"/>
+<text x="160" y="562" font-size="17" fill="#6b7a84" font-weight="700" text-anchor="middle" >Specification</text>
+<a class="ro-link" href="#/publications/threatlens" target="_blank" rel="noopener noreferrer" aria-label="ThreatLens (opens the publication in a new tab)">
+<text x="160" y="594" font-size="18" fill="#2f7385" font-weight="700" text-anchor="middle" >ThreatLens</text>
+</a>
+<a class="ro-link" href="#/publications/lasset" target="_blank" rel="noopener noreferrer" aria-label="LAsset (opens the publication in a new tab)">
+<text x="160" y="619" font-size="18" fill="#2f7385" font-weight="700" text-anchor="middle" >LAsset</text>
+</a>
+<text x="450" y="562" font-size="17" fill="#6b7a84" font-weight="700" text-anchor="middle" >RTL design</text>
+<a class="ro-link" href="#/publications/secid" target="_blank" rel="noopener noreferrer" aria-label="SecID (opens the publication in a new tab)">
+<text x="450" y="594" font-size="18" fill="#2f7385" font-weight="700" text-anchor="middle" >SecID</text>
+</a>
+<a class="ro-link" href="#/publications/bugwhisperer" target="_blank" rel="noopener noreferrer" aria-label="BugWhisperer (opens the publication in a new tab)">
+<text x="450" y="619" font-size="18" fill="#2f7385" font-weight="700" text-anchor="middle" >BugWhisperer</text>
+</a>
+<a class="ro-link" href="#/publications/trusting-the-machine" target="_blank" rel="noopener noreferrer" aria-label="Trusting the Machine (opens the publication in a new tab)">
+<text x="450" y="644" font-size="18" fill="#6c6a9c" font-weight="700" text-anchor="middle" >Trusting the Machine</text>
+</a>
+<text x="795" y="562" font-size="17" fill="#6b7a84" font-weight="700" text-anchor="middle" >Pre-silicon verification</text>
+<a class="ro-link" href="#/publications/socurellm" target="_blank" rel="noopener noreferrer" aria-label="SoCureLLM (opens the publication in a new tab)">
+<text x="795" y="594" font-size="18" fill="#2f7385" font-weight="700" text-anchor="middle" >SoCureLLM</text>
+</a>
+<a class="ro-link" href="#/publications/assertain" target="_blank" rel="noopener noreferrer" aria-label="Assertain (opens the publication in a new tab)">
+<text x="795" y="619" font-size="18" fill="#2f7385" font-weight="700" text-anchor="middle" >Assertain</text>
+</a>
+<a class="ro-link" href="#/publications/circuit-verification-code" target="_blank" rel="noopener noreferrer" aria-label="SVA correction (patent application) (opens the publication in a new tab)">
+<text x="795" y="644" font-size="18" fill="#2f7385" font-weight="700" text-anchor="middle" >SVA correction</text>
+</a>
+<text x="1115" y="562" font-size="17" fill="#6b7a84" font-weight="700" text-anchor="middle" >Physical design</text>
+<a class="ro-link" href="#/publications/secure-physical-design" target="_blank" rel="noopener noreferrer" aria-label="Secure Physical Design (opens the publication in a new tab)">
+<text x="1115" y="594" font-size="18" fill="#5f7f5a" font-weight="700" text-anchor="middle" >Secure Physical Design</text>
+</a>
+<a class="ro-link" href="#/publications/pd-psc" target="_blank" rel="noopener noreferrer" aria-label="PD-PSC (opens the publication in a new tab)">
+<text x="1115" y="619" font-size="18" fill="#5f7f5a" font-weight="700" text-anchor="middle" >PD-PSC</text>
+</a>
+<text x="1410" y="562" font-size="17" fill="#6b7a84" font-weight="700" text-anchor="middle" >Silicon</text>
+<a class="ro-link" href="#/publications/pqc-sep" target="_blank" rel="noopener noreferrer" aria-label="PQC-SEP (opens the publication in a new tab)">
+<text x="1410" y="594" font-size="18" fill="#5f7f5a" font-weight="700" text-anchor="middle" >PQC-SEP</text>
+</a>
+<a class="ro-link" href="#/publications/dl-scads" target="_blank" rel="noopener noreferrer" aria-label="DL-SCADS (opens the publication in a new tab)">
+<text x="1410" y="619" font-size="18" fill="#5f7f5a" font-weight="700" text-anchor="middle" >DL-SCADS</text>
+</a></svg></div>
+<figcaption id="research-overview-caption">My research across the chip design flow. LLM agents work on specifications, RTL and pre-silicon verification; deep learning models assess side-channel leakage in layouts and silicon. Select a name to open its publication in a new tab.</figcaption>
+</figure>
 <div class="cards" id="project-index">
 <div class="card">
 <div class="eyebrow">Agentic LLM • 2025</div>
@@ -349,7 +779,7 @@
 <div class="page-heading"><h1 class="sr-only">Talks &amp; Presentations</h1></div>
 <nav aria-label="Talks and Presentations page sections" class="experience-jumps"><button data-scroll-to="invited-talks-section" type="button">Invited Talks &amp; Presentations <span aria-hidden="true">↓</span></button><button data-scroll-to="posters-section" type="button">Posters <span aria-hidden="true">↓</span></button><button data-scroll-to="training-modules-section" type="button">Training Modules <span aria-hidden="true">↓</span></button></nav>
 
-<div class="grid"><section class="card service-card talk-card" id="invited-talks-section" aria-labelledby="invited-talks-heading"><h2 id="invited-talks-heading">Invited Talks &amp; Presentations</h2><ul class="talk-list"><li class="talk-entry"><div class="talk-text"><h3><a href="https://mestcenter.org/training/automating-and-scaling-formal-security-verification-in-the-agentic-era/" target="_blank" rel="noopener noreferrer">Automating and Scaling Formal Security Verification in the Agentic Era</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center Webinar</p><p class="talk-meta">Online &middot; 13 January 2027</p><p class="talk-people">With Hasan Al-Shaikh</p><p class="talk-note">Upcoming</p><div class="talk-abstract" hidden><p>Security flaws that reach silicon are often impossible to patch and can compromise every system built on the affected design. Formal security verification addresses this risk by exhaustively analyzing design behavior, providing rigorous evidence that a design meets its security requirements and exposing vulnerabilities that simulation is likely to miss. Applying it effectively, however, demands substantial engineering effort, beginning with determining what to verify: understanding complex RTL, identifying security assets, and defining threats, before writing properties and investigating formal results.</p><p>As designs grow, automating this work becomes essential to scaling security assurance. SVx, designed by Caspia Technologies, automates this work by combining large language models (LLMs) with RTL analysis and formal verification in an agentic workflow that mirrors how engineers approach security verification. Specialized AI agents work together to understand RTL and design specifications, identify security assets and threats, generate SystemVerilog Assertions (SVA) and security path checks, and carry them through formal verification. Engineers can review generated checks, trace their rationale to design evidence, and investigate results within a single, connected environment.</p><p>This webinar will explore how SVx brings these capabilities together to help engineering teams turn security intent into executable checks and actionable formal evidence. Attendees will gain practical insight into how agentic automation can reduce the effort required to adopt formal security verification, extend the reach of engineering expertise, and integrate security analysis earlier in hardware development.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://becithcon.org/2026/invited-talk/" target="_blank" rel="noopener noreferrer">Trust Starts with Hardware: Security Vulnerabilities in Medical Electronic Systems</a></h3><p class="talk-event">IEEE International Conference on Biomedical Engineering, Computer and Information Technology for Health (BECITHCON)</p><p class="talk-meta">IUBAT, Dhaka, Bangladesh (hybrid; presented online) &middot; September 2026</p><div class="talk-abstract" hidden><p>Modern medical electronics increasingly rely on sophisticated hardware platforms to perform sensing, computation, communication, and safety-critical control. From wearable health monitors and diagnostic equipment to infusion pumps and implantable medical devices, these systems process sensitive information and, in many cases, directly influence patient care. While medical-device cybersecurity has traditionally received significant attention at the software and communication levels, security vulnerabilities can also originate from the underlying hardware and may remain difficult to detect once a device is deployed. This talk will explore hardware security vulnerabilities in medical electronic systems and their potential consequences for device security, data confidentiality, system integrity, and patient safety. It will discuss different classes of hardware vulnerabilities and attacks, including weaknesses in hardware access control and debug interfaces, information leakage, insecure hardware communication, side-channel leakage, fault injection, electromagnetic and sensor-level attacks, and malicious hardware modifications. Selected real-world and research-demonstrated attacks on medical electronics will be used to illustrate how vulnerabilities at the hardware and physical layers can compromise otherwise trusted systems. The talk will further discuss how security considerations can be incorporated into the hardware design and verification process, with particular emphasis on identifying security-critical assets, modeling hardware threats, and formally verifying security requirements at the Register Transfer Level (RTL). Finally, emerging opportunities for using Large Language Models (LLMs) and agentic AI to assist hardware security analysis will be presented. By examining medical-device security from the hardware upward, this talk aims to highlight the importance of hardware security as a fundamental component in building secure, resilient, and trustworthy next-generation biomedical systems.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://nanohub.org/resources/43271" target="_blank" rel="noopener noreferrer">The Agentic Age: LLMs in Hardware Security Verification</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center Webinar</p><p class="talk-meta">Online &middot; 10 September 2025</p><div class="talk-abstract" hidden><p>Hardware security verification has become a critical bottleneck in modern system-on-chip (SoC) design, especially under aggressive time-to-market demands. Traditional methods rely heavily on manual effort and expert knowledge, making them resource-intensive, difficult to scale, and slow to adapt to evolving threats. Advancements in artificial intelligence (AI), particularly large language models (LLMs) and the rise of AI agents, present new opportunities to address these challenges.</p><p>This webinar will explore how emerging AI capabilities, particularly LLMs operating as intelligent agents, can transform hardware security verification. We will discuss how an agentic system can be developed to perform tasks such as security question answering, security asset identification, threat modeling, vulnerability detection, security property generation, and security-focused testbench creation through specialized AI agents. The session will cover methodologies including retrieval-augmented generation (RAG), prompting strategies, and parameter-efficient fine-tuning. Real-world demonstrations of an agentic assistant will show how these approaches enable automated, adaptable, and efficient verification flows. The webinar will conclude with a discussion of the future roadmap for AI-driven hardware security verification and its potential to reshape secure SoC design.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3>LLM for SoC Security</h3><p class="talk-event">Tutorial, IEEE International Symposium on Hardware Oriented Security and Trust (HOST)</p><p class="talk-meta">San Jose, CA, USA &middot; May 2025</p><p class="talk-people">Co-presented with Farimah Farahmandi</p></div></li><li class="talk-entry" data-photo-src="assets/conference_photos/demo_svllm_host_2025.jpeg" data-photo-alt="Dipayan Saha demonstrating SV-LLM on a laptop to a visitor in front of the SV-LLM poster at HOST 2025"><div class="talk-text"><h3>SV-LLM: An Agentic LLM-Driven Framework for Hardware Security Verification</h3><p class="talk-event">IEEE International Symposium on Hardware Oriented Security and Trust (HOST)</p><p class="talk-meta">San Jose, CA, USA &middot; May 2025</p></div></li><li class="talk-entry" data-photo-src="assets/conference_photos/dac_2025_enhanced.jpg" data-photo-alt="Dipayan Saha speaking at a podium at DAC 2025, beside a projected slide titled &quot;Our Proposed SV-LLM and DeepChip&quot;" data-photo-position="0% 50%"><div class="talk-text"><h3>LLM for Hardware Security Verification</h3><p class="talk-event">3rd AI/CAD for Hardware Security (AICAD4Sec) Workshop, 62nd ACM/IEEE Design Automation Conference (DAC)</p><p class="talk-meta">San Francisco, CA, USA &middot; June 2025</p></div></li><li class="talk-entry" data-photo-src="assets/conference_photos/host2023_poster_presetation.jpeg" data-photo-alt="Dipayan Saha standing beside the poster &quot;AI-based Physical Design-Aware Power Side-Channel Leakage Assessment Framework&quot; at HOST 2023" data-photo-position="50% 22%"><div class="talk-text"><h3>AI-based Physical Design-Aware Power Side-Channel Leakage Assessment Framework</h3><p class="talk-event">IEEE International Symposium on Hardware Oriented Security and Trust (HOST)</p><p class="talk-meta">San Jose, CA, USA &middot; May 2023</p><p class="talk-people">With Gabriel A. Hernandez, Sukanta Dey, Mark Tehranipoor, Farimah Farahmandi</p></div></li><li class="talk-entry"><div class="talk-text"><h3>ChatGPT in SoC Security</h3><p class="talk-event">2nd CAD for Hardware Security (CAD4Sec) Workshop, 60th ACM/IEEE Design Automation Conference (DAC)</p><p class="talk-meta">San Francisco, CA, USA &middot; July 2023</p></div></li><li class="talk-entry"><div class="talk-text"><h3>IEEE Signal Processing Society Bangladesh Chapter: Research and Funding Opportunities</h3><p class="talk-event">University of Dhaka</p><p class="talk-meta">Dhaka, Bangladesh &middot; 7 September 2019</p></div></li></ul></section>
+<div class="grid"><section class="card service-card talk-card" id="invited-talks-section" aria-labelledby="invited-talks-heading"><h2 id="invited-talks-heading">Invited Talks &amp; Presentations</h2><ul class="talk-list"><li class="talk-entry"><div class="talk-text"><h3><a href="https://mestcenter.org/training/automating-and-scaling-formal-security-verification-in-the-agentic-era/" target="_blank" rel="noopener noreferrer">Automating and Scaling Formal Security Verification in the Agentic Era</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center Webinar</p><p class="talk-meta">Online &middot; 13 January 2027</p><p class="talk-people">With Hasan Al-Shaikh</p><p class="talk-note">Upcoming</p><div class="talk-abstract" hidden><p>Security flaws that reach silicon are often impossible to patch and can compromise every system built on the affected design. Formal security verification addresses this risk by exhaustively analyzing design behavior, providing rigorous evidence that a design meets its security requirements and exposing vulnerabilities that simulation is likely to miss. Applying it effectively, however, demands substantial engineering effort, beginning with determining what to verify: understanding complex RTL, identifying security assets, and defining threats, before writing properties and investigating formal results.</p><p>As designs grow, automating this work becomes essential to scaling security assurance. SVx, designed by Caspia Technologies, automates this work by combining large language models (LLMs) with RTL analysis and formal verification in an agentic workflow that mirrors how engineers approach security verification. Specialized AI agents work together to understand RTL and design specifications, identify security assets and threats, generate SystemVerilog Assertions (SVA) and security path checks, and carry them through formal verification. Engineers can review generated checks, trace their rationale to design evidence, and investigate results within a single, connected environment.</p><p>This webinar will explore how SVx brings these capabilities together to help engineering teams turn security intent into executable checks and actionable formal evidence. Attendees will gain practical insight into how agentic automation can reduce the effort required to adopt formal security verification, extend the reach of engineering expertise, and integrate security analysis earlier in hardware development.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://becithcon.org/2026/invited-talk/" target="_blank" rel="noopener noreferrer">Trust Starts with Hardware: Security Vulnerabilities in Medical Electronic Systems</a></h3><p class="talk-event">IEEE International Conference on Biomedical Engineering, Computer and Information Technology for Health (BECITHCON)</p><p class="talk-meta">IUBAT, Dhaka, Bangladesh (hybrid; presented online) &middot; September 2026</p><div class="talk-abstract" hidden><p>Modern medical electronics increasingly rely on sophisticated hardware platforms to perform sensing, computation, communication, and safety-critical control. From wearable health monitors and diagnostic equipment to infusion pumps and implantable medical devices, these systems process sensitive information and, in many cases, directly influence patient care. While medical-device cybersecurity has traditionally received significant attention at the software and communication levels, security vulnerabilities can also originate from the underlying hardware and may remain difficult to detect once a device is deployed. This talk will explore hardware security vulnerabilities in medical electronic systems and their potential consequences for device security, data confidentiality, system integrity, and patient safety. It will discuss different classes of hardware vulnerabilities and attacks, including weaknesses in hardware access control and debug interfaces, information leakage, insecure hardware communication, side-channel leakage, fault injection, electromagnetic and sensor-level attacks, and malicious hardware modifications. Selected real-world and research-demonstrated attacks on medical electronics will be used to illustrate how vulnerabilities at the hardware and physical layers can compromise otherwise trusted systems. The talk will further discuss how security considerations can be incorporated into the hardware design and verification process, with particular emphasis on identifying security-critical assets, modeling hardware threats, and formally verifying security requirements at the Register Transfer Level (RTL). Finally, emerging opportunities for using Large Language Models (LLMs) and agentic AI to assist hardware security analysis will be presented. By examining medical-device security from the hardware upward, this talk aims to highlight the importance of hardware security as a fundamental component in building secure, resilient, and trustworthy next-generation biomedical systems.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://nanohub.org/resources/43271" target="_blank" rel="noopener noreferrer">The Agentic Age: LLMs in Hardware Security Verification</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center Webinar</p><p class="talk-meta">Online &middot; 10 September 2025</p><div class="talk-abstract" hidden><p>Hardware security verification has become a critical bottleneck in modern system-on-chip (SoC) design, especially under aggressive time-to-market demands. Traditional methods rely heavily on manual effort and expert knowledge, making them resource-intensive, difficult to scale, and slow to adapt to evolving threats. Advancements in artificial intelligence (AI), particularly large language models (LLMs) and the rise of AI agents, present new opportunities to address these challenges.</p><p>This webinar will explore how emerging AI capabilities, particularly LLMs operating as intelligent agents, can transform hardware security verification. We will discuss how an agentic system can be developed to perform tasks such as security question answering, security asset identification, threat modeling, vulnerability detection, security property generation, and security-focused testbench creation through specialized AI agents. The session will cover methodologies including retrieval-augmented generation (RAG), prompting strategies, and parameter-efficient fine-tuning. Real-world demonstrations of an agentic assistant will show how these approaches enable automated, adaptable, and efficient verification flows. The webinar will conclude with a discussion of the future roadmap for AI-driven hardware security verification and its potential to reshape secure SoC design.</p></div></div></li><li class="talk-entry" data-photo-src="assets/conference_photos/dac_2025_enhanced.jpg" data-photo-alt="Dipayan Saha speaking at a podium at DAC 2025, beside a projected slide titled &quot;Our Proposed SV-LLM and DeepChip&quot;" data-photo-position="0% 50%"><div class="talk-text"><h3>LLM for Hardware Security Verification</h3><p class="talk-event">3rd AI/CAD for Hardware Security (AICAD4Sec) Workshop, 62nd ACM/IEEE Design Automation Conference (DAC)</p><p class="talk-meta">San Francisco, CA, USA &middot; June 2025</p></div></li><li class="talk-entry"><div class="talk-text"><h3>LLM for SoC Security</h3><p class="talk-event">Tutorial, IEEE International Symposium on Hardware Oriented Security and Trust (HOST)</p><p class="talk-meta">San Jose, CA, USA &middot; May 2025</p><p class="talk-people">Co-presented with Farimah Farahmandi</p></div></li><li class="talk-entry" data-photo-src="assets/conference_photos/demo_svllm_host_2025.jpeg" data-photo-alt="Dipayan Saha demonstrating SV-LLM on a laptop to a visitor in front of the SV-LLM poster at HOST 2025"><div class="talk-text"><h3>SV-LLM: An Agentic LLM-Driven Framework for Hardware Security Verification</h3><p class="talk-event">IEEE International Symposium on Hardware Oriented Security and Trust (HOST)</p><p class="talk-meta">San Jose, CA, USA &middot; May 2025</p></div></li><li class="talk-entry" data-photo-src="assets/conference_photos/host2023_poster_presetation.jpeg" data-photo-alt="Dipayan Saha standing beside the poster &quot;AI-based Physical Design-Aware Power Side-Channel Leakage Assessment Framework&quot; at HOST 2023" data-photo-position="50% 22%"><div class="talk-text"><h3>AI-based Physical Design-Aware Power Side-Channel Leakage Assessment Framework</h3><p class="talk-event">IEEE International Symposium on Hardware Oriented Security and Trust (HOST)</p><p class="talk-meta">San Jose, CA, USA &middot; May 2023</p><p class="talk-people">With Gabriel A. Hernandez, Sukanta Dey, Mark Tehranipoor, Farimah Farahmandi</p></div></li><li class="talk-entry"><div class="talk-text"><h3>ChatGPT in SoC Security</h3><p class="talk-event">2nd CAD for Hardware Security (CAD4Sec) Workshop, 60th ACM/IEEE Design Automation Conference (DAC)</p><p class="talk-meta">San Francisco, CA, USA &middot; July 2023</p></div></li><li class="talk-entry"><div class="talk-text"><h3>IEEE Signal Processing Society Bangladesh Chapter: Research and Funding Opportunities</h3><p class="talk-event">University of Dhaka</p><p class="talk-meta">Dhaka, Bangladesh &middot; 7 September 2019</p></div></li></ul></section>
 <section class="card service-card talk-card" id="posters-section" aria-labelledby="posters-heading"><h2 id="posters-heading">Posters</h2><ul class="talk-list"><li class="talk-entry"><div class="talk-text"><h3><a href="https://62dac.conference-program.com/presentation/?id=RESEARCH2508&amp;sess=sess262" target="_blank" rel="noopener noreferrer">SystemVerilog Assertion Syntax Correction with Knowledge Distillation: Toward LLM-Guided Automated Hardware Verification</a></h3><p class="talk-event">62nd ACM/IEEE Design Automation Conference (DAC)</p><p class="talk-meta">San Francisco, CA, USA &middot; June 2025</p><p class="talk-people">With Chandra Bhagavatula, Ryan Eiger, Kartik Hegde, Hamid Shojaei, Farimah Farahmandi</p><div class="talk-abstract" hidden><p>Automating syntax correction in SystemVerilog assertions (SVAs) is essential to streamline hardware verification workflows, reducing the need for laborious, time-consuming manual error correction. However, using proprietary large language models (LLMs) for this task poses challenges due to high costs, privacy concerns, limited access, and slow inference times. Additionally, a substantial performance gap exists between large proprietary models and smaller open-source alternatives in correcting syntax errors in SVAs. To address these challenges, we propose a knowledge distillation (KD)-based approach to transfer the syntax correction capabilities of a larger model to a smaller, open-source model. Our fine-tuned model achieves success rates of 97.77% and 95.69% across two benchmarks, proving it to be a precise, fast, cost-effective, and secure alternative to large proprietary models.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://61dac.conference-program.com/presentation/?id=RESEARCH1763&amp;sess=sess236" target="_blank" rel="noopener noreferrer">SoCureLLM: An LLM-driven Approach for Large-Scale System-on-Chip Security Verification and Policy Generation</a></h3><p class="talk-event">61st ACM/IEEE Design Automation Conference (DAC)</p><p class="talk-meta">San Francisco, CA, USA &middot; June 2024</p><p class="talk-people">With Shams Tarek, Sujan Kumar Saha, Mark Tehranipoor, Farimah Farahmandi</p><div class="talk-abstract" hidden><p>Contemporary methods for hardware security verification struggle with adaptability, scalability, and availability due to the increasing complexity of the modern System-on-Chips (SoCs). In this light, we introduce SoCureLLM, a Large Language Model (LLM)-based framework that excels in identifying security vulnerabilities within SoC designs and creating a comprehensive security policy database. This scalable framework processes varied, large-scale designs, overcoming token limitation and memorization issues of existing LLMs. In evaluations, SoCureLLM detected 76.47% of security bugs across three vulnerable SoCs, outperforming the state-of-the-art security verification methods. Furthermore, assessing three additional large-scale SoC designs against various threat models led to the formulation of 84 novel security policies, enriching the security policy database.</p></div></div></li><li class="talk-entry" data-photo-src="assets/conference_photos/poster_presentation_2023.jpg" data-photo-alt="Dipayan Saha standing beside the poster &quot;Quantitative Assessment of Power Side-channel Vulnerability at Pre-silicon Stages&quot; at Florida Semiconductor Week 2023" data-photo-position="70% 28%"><div class="talk-text"><h3>Quantitative Assessment of Power Side-channel Vulnerability at Pre-silicon Stages</h3><p class="talk-event">Florida Semiconductor Week</p><p class="talk-meta">2023</p><p class="talk-people">With M. K. Bepary, Sukanta Dey, Fahim Rahman, Farimah Farahmandi, Mark Tehranipoor</p></div></li></ul></section>
 <section class="card service-card talk-card" id="training-modules-section" aria-labelledby="training-modules-heading"><h2 id="training-modules-heading">Training Modules</h2><ul class="talk-list"><li class="talk-entry"><div class="talk-text"><h3><a href="https://nanohub.org/resources/41887" target="_blank" rel="noopener noreferrer">Hardware Bug Detection using Large Language Model</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center</p><p class="talk-meta">nanoHUB &middot; August 2025</p><p class="talk-people">With Mark Tehranipoor</p><div class="talk-abstract" hidden><p>The primary objective of this lab module is to demonstrate how large language models (LLMs) can be leveraged to detect hardware vulnerabilities at the register-transfer level (RTL). Modern systems-on-chip (SoCs) comprise various interconnected hardware blocks, each of which may harbor hidden flaws. By using LLMs, researchers and engineers can systematically identify critical weaknesses (such as deadlocks, unreachable states, etc.) while minimizing manual effort. The goal is to accelerate, automate and improve the security verification process for next-generation hardware designs.</p><p>This lab module demonstrated how LLMs, through the SecRT-LLM framework, can be effectively used to automate the detection of security vulnerabilities in FSM-based hardware designs. By combining in-context learning, prompting strategies, and fidelity checking, SecRT-LLM enables precise identification of design flaws such as Hamming distance violations, deadlocks, unreachable states, and duplicate encodings directly from Verilog code. The case study showcased a step-by-step prompting pipeline that guided the model to extract transitions, compute Hamming distances, and evaluate rule violations, highlighting the model's ability to perform structured reasoning over hardware semantics. The GUI-based experiment allowed learners to interactively test different vulnerabilities and LLM backends, fostering an understanding of both the strengths and current limitations of LLMs in RTL security analysis. Overall, this module illustrated the growing potential of LLM-powered tools in augmenting traditional hardware verification workflows, offering a scalable and intelligent alternative for secure system design.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://nanohub.org/resources/42977" target="_blank" rel="noopener noreferrer">Case Study Demo: State Transition Vulnerabilities using SecRT-LLM</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center</p><p class="talk-meta">nanoHUB &middot; August 2025</p><p class="talk-people">With Mark Tehranipoor</p></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://nanohub.org/resources/41886" target="_blank" rel="noopener noreferrer">Security Question-Answering Framework through Retrieval Augmented Generation</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center</p><p class="talk-meta">nanoHUB &middot; August 2025</p><p class="talk-people">With Mark Tehranipoor</p><div class="talk-abstract" hidden><p>This module demonstrates that combining domain-specific retrieval with generative language models offers a practical and powerful solution for building intelligent assistants in hardware security. By leveraging a curated hardware security knowledge base and integrating web-based retrieval, the chatbot delivers high-fidelity responses grounded in authoritative sources. This approach not only reduces hallucination but also enables the system to remain up-to-date with the rapidly evolving security landscape—without the need for costly model retraining. In security-sensitive domains such as SoC design and verification, where accuracy and trust are paramount, RAG-based systems offer a scalable, explainable, and technically sound solution. As hardware becomes more complex and the threat surface expands, tools like this chatbot can empower engineers, educators, and researchers to make more informed and secure design decisions.</p></div></div></li><li class="talk-entry"><div class="talk-text"><h3><a href="https://nanohub.org/resources/42975" target="_blank" rel="noopener noreferrer">Demo: Security Question-Answering Framework through Retrieval Augmented Generation</a></h3><p class="talk-event">National Microelectronics Security Training (MEST) Center</p><p class="talk-meta">nanoHUB &middot; August 2025</p><p class="talk-people">With Mark Tehranipoor</p></div></li></ul></section></div>
 </section>

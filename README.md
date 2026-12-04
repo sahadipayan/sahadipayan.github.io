@@ -165,10 +165,16 @@ LAsset's author order follows its author-submitted arXiv record, which differs f
 
 Update `news` in `content.js` with `{date, dateLabel, text, links: [{label, href}]}`. Dates may be year, year-month, or full ISO date; keep the precision actually supplied. Entries sort newest first, with year-only entries following precisely dated entries within their year (their order does not assert an unknown acceptance/publication month). The displayed date range is derived from these records. Scrolling, pause/play, and Show all news remain available; reduced motion preferences are respected.
 
-The current 16 updates cover 2024-2026: publication/preprint releases, the March 19, 2026 patent application publication, conference records, Ph.D. completion in December 2025, Caspia start in November 2025, dissertation defense, MEST talk, ChipStack internship, and master's completion. Internship range sorts by its ending month. Preprint release dates are explicitly labeled as preprint releases and are not presented as conference publication dates. Year-only conference updates do not invent exact dates. The static news list in index.html is the no-JavaScript fallback and should match content.js when editing.
+News shows updates from March 2026 onward (currently four: the January 2027 MEST webinar, SecID at DATE 2027, the BECITHCON 2026 invited talk, and the March 2026 patent application publication), newest first and capped at six. Each item has a short `tag` label. Older items were removed. The ticker steps one item at a time when there are more than four; with four or fewer, the Show all and Pause controls are hidden. The static news list in index.html is the no-JavaScript fallback and should match content.js when editing.
 
 
-Service & awards follows the supplied CV: NSF grants for 2022-2025; HOST challenge win (2022); SPICSCON Best Paper Award and IEEE Region 10 IRC-STF travel grant (2019); dated academic honors; seven membership records; five volunteering roles including IEEE Region 3 Young Professionals in 2026; and five mentorship records. Reviews lists 19 journals with 34 reviews, one VLSID 2025 review, and five 2025 judging engagements. The stated total of 35 technical manuscripts matches the itemized counts. Membership years follow the CV; nonconsecutive participation years do not imply continuous membership. Journal impact factors and CiteScores are omitted because they are time-sensitive metrics, not service achievements.
+## Talks & Presentations
+
+`#/talks` follows the CV's Talks & Presentations section with four jump-linked cards: Invited Talks & Presentations (talks, the HOST 2025 tutorial, and conference demonstrations, newest first, with photos where available), Posters, and Training Modules (MEST/nanoHUB). Entries with an abstract get a "Learn more" toggle.
+
+## Services, Media & Awards
+
+`#/services` holds mentoring (with each mentee's current employer), journal reviewing (19 journals, 34 reviews, listed by impact factor; one journal shows CiteScore and one has no metric), conference reviewing (VLSID 2025, plus DAC and HOST sub-reviewing), judging, volunteering & conference organization, and professional memberships. Impact factors are time-sensitive and should be refreshed occasionally. `#/awards` shows media coverage first, then awards & travel grants and academic honors. The old `#/achievements` and `#/reviews` links redirect to these pages (`routeAliases` in `script.js`).
 
 
 ## Sharing and accessibility
@@ -183,7 +189,7 @@ Abstracts: 20 verified texts and their source URLs are recorded in `assets/publi
 
 ## About
 
-The About introduction sits on Home, directly below the slideshow, followed by News and "A few moments along the way", then the footer. Its placeholder first-person introduction lives in `index.html` under `#home-about .about-introduction`; replace those paragraphs with the owner’s own story. The right-hand portrait is `assets/slideshow/my_photo.jpeg`. The About links in the header and footer still use `#/about`, which opens Home and scrolls to this section (`sectionRoutes` in `script.js`). On mobile the portrait follows the introduction.
+The About introduction sits on Home, directly below the slideshow, followed by News and "A few moments along the way", then the footer. The owner's first-person introduction lives in `index.html` under `#home-about .about-introduction`. The right-hand portrait is `assets/slideshow/my_photo.jpeg`. There is no separate About tab; `#/about` links still open Home and scroll to this section (`sectionRoutes` in `script.js`). On mobile the portrait follows the introduction.
 
 ## Publication framework figures
 
@@ -205,7 +211,7 @@ The homepage statement is “I develop AI solutions for chip verification.”, s
 
 ## Section dividers and news layout
 
-The decorative `sectionDivider()` helper creates four local SVG patterns (sweep, wave, arc, double stroke). They mark selected major breaks on Home, Research, Education, Experience, About, Publications, Service & awards, and Contact. Year dividers regenerate with publication filters. They have no interaction or animation and are hidden from assistive technology. The existing footer curve remains separate. About labels now read “About”. News shares the warm page background and measures responsive row heights to reserve six rows, keeping at least five complete updates visible during continuous scrolling. Resize and font-ready events refresh the measurement; Show all/Show less remain available.
+The decorative `sectionDivider()` helper creates four local SVG patterns (sweep, wave, arc, double stroke). They mark selected major breaks on Home, Research, Education, Experience, Publications, Talks & Presentations, Services, Media & Awards, and Contact. Year dividers regenerate with publication filters. They have no interaction or animation and are hidden from assistive technology. The existing footer curve remains separate. About labels now read “About”. News shares the warm page background and measures responsive row heights to reserve six rows, keeping at least five complete updates visible during continuous scrolling. Resize and font-ready events refresh the measurement; Show all/Show less remain available.
 
 Caspia experience includes the supplied SVx demo (`uAjrKnuDSBM`) directly below its contributions. The responsive 16:9 iframe uses YouTube privacy-enhanced mode, lazy loading, a scoped referrer policy required by the player, and an external watch link. CSP permits only the added `www.youtube-nocookie.com` frame origin. Live playback could not be verified in the restricted workspace.
 
