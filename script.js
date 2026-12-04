@@ -842,20 +842,6 @@ document.querySelector('#contact .contact-message-card').after(sectionDivider('s
 
 linkKnownMentions(main);
 
-// Touch screens expose the same descriptions without requiring hover.
-document.querySelectorAll('[data-route="/experience"]').forEach(page => {
-  const caspia = page.querySelector('.tool-preview-link')?.closest('.career-contributions');
-  if (!caspia) return;
-  const guide = element('dl', 'touch-tool-descriptions');
-  referenceLinks.filter(reference => reference.description).forEach(reference => {
-    const name = reference.href.includes('/svx/') ? 'SVx' : 'CODAx';
-    const term = element('dt');
-    term.append(link(name, reference.href));
-    guide.append(term, element('dd', '', reference.description));
-  });
-  caspia.after(guide);
-});
-
 const pages = [...document.querySelectorAll('.page')];
 const navigation = [...document.querySelectorAll('.navlink, .footer-page-link')];
 const routes = new Map(pages.map(page => [page.dataset.route, page]));
