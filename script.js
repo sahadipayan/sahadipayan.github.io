@@ -167,7 +167,7 @@ const referenceLinks = [
   {pattern: /\b(?:(?:Prof(?:essor)?\.?|Dr\.?)\s+)?Farimah\s+Farahmandi\b|\bProf(?:essor)?\.?\s+Farahmandi\b/g, href: 'https://farimah.ece.ufl.edu/'},
   {pattern: /\b(?:(?:Prof(?:essor)?\.?|Dr\.?)\s+)?Sujan(?:\s+Kumar)?\s+Saha\b/g, href: 'https://sujansaha05.github.io/'},
   {pattern: /\b(?:(?:Prof(?:essor)?\.?|Dr\.?)\s+)?Mark(?:\s+M\.?)?\s+Tehranipoor\b/g, href: 'https://tehranipoor.ece.ufl.edu/'},
-  {pattern: /\bFlorida Institute for Cybersecurity(?:\s*\(FICS\))?|\bFICS(?:\s+Research(?:\s+Institute)?)?\b/gi, href: 'https://fics.institute.ufl.edu/'},
+  {pattern: /\bFlorida Institute for Cybersecurity(?: Research)?(?:\s*\(FICS\))?|\bFICS(?:\s+Research(?:\s+Institute)?)?\b/gi, href: 'https://fics.institute.ufl.edu/'},
   {pattern: /\bChipStack\b(?:\s+Inc\.?)?/gi, href: 'https://www.cadence.com/en_US/home/tools/system-design-and-verification/chipstack-ai-superagent.html'},
   {pattern: /\bCaspia\s+Technologies\b(?:\s+Inc\.?)?/gi, href: 'https://caspiatechnologies.com/'}
 ];
